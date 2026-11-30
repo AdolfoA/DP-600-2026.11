@@ -86,14 +86,13 @@ window.TEORIA.push(
   habilidades: ["s1.1", "s1.2", "s1.3"],
   unidades: [
     { t: "Understand the Fabric security model", c: [
-      "La seguridad de Fabric funciona por capas: cada capa añade restricciones y un usuario necesita pasar por todas.",
+      "Fabric evalúa el acceso de forma secuencial en tres niveles: un usuario necesita superar los tres.",
       { ul: [
-        "Microsoft Entra ID: autenticación e identidad; acceso condicional y MFA.",
-        "Acceso a Fabric y a la capacidad.",
-        "Workspace: roles que definen lo que se puede hacer en él.",
-        "Item: permisos específicos de un lakehouse, warehouse, semantic model, etc.",
-        "Datos: permisos granulares, como los roles de seguridad de OneLake, T-SQL (GRANT/DENY, RLS, CLS, DDM) o la seguridad del semantic model."
-      ] }
+        "1. Autenticación con Microsoft Entra ID: comprueba que el usuario puede autenticarse (identidad, acceso condicional, MFA).",
+        "2. Acceso a Fabric: comprueba que el usuario puede acceder a Fabric.",
+        "3. Seguridad de los datos: comprueba que puede realizar la acción solicitada sobre una tabla o un archivo. Tiene cuatro controles, que se configuran por separado o juntos: roles de workspace, permisos de item, permisos de cómputo o granulares (SQL analytics endpoint, semantic model) y OneLake security."
+      ] },
+      "Cómo encajan las capas: los roles de workspace se aplican a todos los items del workspace (acceso amplio para colaborar); los permisos de item, a un único item compartido; los permisos de cómputo, dentro de un motor concreto (por ejemplo, T-SQL); y OneLake security, a tablas y carpetas concretas de un item, en todos los motores que leen de OneLake."
     ] },
     { t: "Configure workspace and item permissions", c: [
       "Los roles de workspace son la forma principal de dar acceso amplio.",
@@ -105,7 +104,8 @@ window.TEORIA.push(
         ["Viewer", "Ver contenido y consultar datos; sin modificar."]
       ] },
       "Además se puede compartir un item concreto con un usuario y asignarle solo permisos específicos (por ejemplo, lectura de datos o permiso de compilación) sin darle acceso al workspace completo.",
-      { tip: "Compartir un item es más restrictivo que dar un rol de workspace. Aplica el mínimo privilegio." }
+      { tip: "Compartir un item es más restrictivo que dar un rol de workspace. Aplica el mínimo privilegio." },
+      {"ul": ["Permisos al compartir un lakehouse: siempre se concede Read (ver metadatos e informes asociados, sin acceso a los datos). Opcionales: 'Read all SQL endpoint data' (leer con T-SQL desde el SQL analytics endpoint), 'Read all Apache Spark and subscribe to events' (leer con Spark y las API de OneLake) y 'Build reports on the default semantic model'."]}
     ] },
     { t: "Apply granular permissions", c: [
       "Cuando el acceso a nivel de workspace o item es demasiado amplio, se limita el acceso a los datos.",
@@ -132,7 +132,8 @@ window.TEORIA.push(
         "Pueden heredarse de forma descendente: el contenido derivado de un item etiquetado (por ejemplo, un informe sobre un modelo) puede heredar la etiqueta.",
         "Los administradores definen qué usuarios pueden aplicar etiquetas mediante la configuración del tenant."
       ] },
-      { tip: "Etiquetas de sensibilidad → Microsoft Purview Information Protection. Es una respuesta recurrente." }
+      { tip: "Etiquetas de sensibilidad → Microsoft Purview Information Protection. Es una respuesta recurrente." },
+      {"ul": ["Cuándo clasificar: datos personales, financieros, de salud o internos que no deben salir de la organización; incluso los datos experimentales se benefician de una etiqueta base.", "Si aún no hay etiquetas configuradas: usa descripciones claras, convenciones de nombres del workspace y tags para indicar la sensibilidad (no imponen controles de acceso, pero informan a los consumidores)."]}
     ] },
     { t: "Endorse and document data assets", c: [
       "El endorsement señala qué contenido es de confianza, y la documentación facilita encontrarlo y entenderlo.",
@@ -141,7 +142,8 @@ window.TEORIA.push(
         "Certified (certificado): lo marca un usuario autorizado por el administrador tras revisarlo.",
         "Master data: marca los datos como fuente oficial de un tipo de dato de la organización.",
         "Descripciones y etiquetas (tags) ayudan a descubrir los items."
-      ] }
+      ] },
+      {"ul": ["Metadatos para el descubrimiento: descripciones (visibles en el OneLake catalog), tags (etiquetas definidas por los administradores que los propietarios aplican a items y workspaces) y dominios (agrupan workspaces por área de negocio)."]}
     ] },
     { t: "Monitor and manage governance", c: [
       "El OneLake catalog reúne el descubrimiento y el gobierno de los items.",
@@ -150,6 +152,7 @@ window.TEORIA.push(
         "Sección Secure: centraliza la gestión de accesos.",
         "El linaje (lineage view) y el impact analysis muestran las dependencias entre items."
       ] },
+      {"ul": ["El gobierno llega a la IA: Copilot y los data agents priorizan los items respaldados (endorsed), las sensitivity labels imponen a la IA los mismos límites de acceso que a las personas y unos buenos metadatos dan mejor contexto a las respuestas."]},
       { ej: "Haz el ejercicio 'Govern analytics data in Microsoft Fabric': aplica una etiqueta, certifica un item y revisa la sección Govern." }
     ] }
   ]

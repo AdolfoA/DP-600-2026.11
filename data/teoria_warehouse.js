@@ -35,7 +35,9 @@ window.TEORIA.push(
         ["Vistas, funciones, procedimientos", "Sí", "Sí"],
         ["Datos no estructurados / archivos", "No", "Sí (en el lakehouse, con Spark)"]
       ] },
-      { tip: "Pregunta clásica: ¿warehouse o lakehouse? Si el equipo vive en T-SQL y necesita DML transaccional, warehouse. Si trabaja con Spark o con datos semiestructurados, lakehouse." }
+      { tip: "Pregunta clásica: ¿warehouse o lakehouse? Si el equipo vive en T-SQL y necesita DML transaccional, warehouse. Si trabaja con Spark o con datos semiestructurados, lakehouse." },
+      {"ul": ["Tablas de staging: patrón habitual de cargar primero los datos en bruto en tablas de staging (con COPY INTO o pipelines) y después transformarlos e insertarlos en las dimensiones y hechos con INSERT ... SELECT y joins.", "Clones de tabla (zero-copy): copian los metadatos de una tabla pero siguen apuntando a los mismos archivos de OneLake, sin duplicar datos. Sirven para desarrollo y pruebas, recuperación tras un despliegue fallido y conservar los datos de un momento concreto."]},
+      {"code": "CREATE TABLE dbo.Employee AS CLONE OF dbo.EmployeeUSA;"}
     ] },
     { t: "Query and transform data", c: [
       "Los datos del warehouse se consultan y transforman con T-SQL desde el editor SQL integrado o con el visual query editor, que permite construir consultas arrastrando y soltando.",
@@ -52,7 +54,8 @@ window.TEORIA.push(
         "Las relaciones se definen en la vista de modelo del warehouse.",
         "Un diseño en estrella evita relaciones ambiguas y mejora el rendimiento.",
         "El modelo puede consumirse en Direct Lake o en DirectQuery según el caso."
-      ] }
+      ] },
+      {"ul": ["Estandarizar el acceso con vistas y medidas: las vistas encapsulan joins, filtros y selección de columnas para que todos los consumidores de T-SQL usen la misma lógica; las medidas del semantic model hacen lo mismo para los cálculos en Power BI, evitando resultados contradictorios entre equipos."]}
     ] },
     { t: "Secure and monitor a warehouse", c: [
       "La seguridad se aplica por capas: roles de workspace, permisos a nivel de item y permisos SQL granulares. Para datos sensibles hay RLS, CLS y enmascaramiento dinámico. La monitorización combina la app Capacity Metrics, las DMV y las vistas de query insights. Los detalles están en los módulos específicos de seguridad y monitorización de esta ruta.",
@@ -224,7 +227,8 @@ window.TEORIA.push(
     { t: "Implement row-level security", c: [
       "La seguridad a nivel de fila (RLS) limita qué filas ve cada usuario. Se implementa con una función con valores de tabla (predicado) y una política de seguridad que la aplica a una tabla.",
       { code: "CREATE FUNCTION Security.fn_region(@Region AS varchar(20))\nRETURNS TABLE WITH SCHEMABINDING AS\nRETURN SELECT 1 AS ok\n  WHERE @Region = USER_NAME() OR USER_NAME() = 'director@contoso.com';\n\nCREATE SECURITY POLICY Security.pol_region\nADD FILTER PREDICATE Security.fn_region(Region) ON dbo.FactSales\nWITH (STATE = ON);" },
-      { tip: "RLS = predicado + política de seguridad. El filtro se aplica en el motor, de forma transparente para el usuario." }
+      { tip: "RLS = predicado + política de seguridad. El filtro se aplica en el motor, de forma transparente para el usuario." },
+      {"ul": ["Consideraciones de seguridad: las políticas de RLS se aplican a todos los usuarios, incluidos los Admin, Member y Contributor del workspace; si deben ver todas las filas, el predicado tiene que incluirlos expresamente. Además, la RLS es vulnerable a ataques de canal lateral (por ejemplo, forzar errores que revelan valores filtrados)."]}
     ] },
     { t: "Implement column-level security", c: [
       "La seguridad a nivel de columna (CLS) restringe el acceso a columnas concretas mediante permisos SQL: se concede SELECT solo sobre las columnas permitidas o se deniega sobre las sensibles.",

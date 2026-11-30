@@ -19,7 +19,8 @@ window.TEORIA.push(
         "Shortcuts: referencias a datos que están en otro sitio (otro lakehouse, ADLS Gen2, S3…) sin copiarlos.",
         "Direct Lake: modo de semantic model que lee directamente las tablas Delta de OneLake."
       ] },
-      { tip: "Si una pregunta habla de 'una sola copia de los datos' o de 'evitar duplicar', piensa en OneLake, shortcuts y Direct Lake." }
+      { tip: "Si una pregunta habla de 'una sola copia de los datos' o de 'evitar duplicar', piensa en OneLake, shortcuts y Direct Lake." },
+      {"ul": ["Administración y gobierno: la administración se centraliza en el Admin portal (grupos y permisos, orígenes de datos y gateways, supervisión del uso, API y SDK de administración). OneLake se gobierna de forma central y el OneLake catalog ayuda a analizar y mantener el gobierno (etiquetas de sensibilidad, metadatos de los items)."]}
     ] },
     { t: "Explore data teams and Microsoft Fabric", c: [
       "Fabric está pensado para que distintos perfiles colaboren sobre la misma plataforma. Cada rol usa las experiencias que mejor encajan con su trabajo.",
@@ -41,6 +42,7 @@ window.TEORIA.push(
         "Copilot, data agents y Fabric IQ son capacidades de IA integradas en la plataforma (requieren habilitarlas y una capacidad compatible)."
       ] },
       { tip: "La licencia y el SKU son tema recurrente: recuerda el umbral de F64 (equivalente a P1) para consumo gratuito." },
+      {"ul": ["Descubrir datos con el OneLake catalog: encuentra y conecta orígenes de la organización; solo muestra los items compartidos contigo y permite filtrar por workspace, dominio, categoría, palabra clave o tipo de item.", "Copilot en todas las cargas de trabajo: sugiere y genera código en notebooks, genera SQL desde lenguaje natural, traduce preguntas a KQL y ayuda en Data Factory con la transformación de datos."]},
       { ej: "Crea un workspace, asígnalo a una capacidad trial o F y abre el portal de administración para localizar los Tenant settings." }
     ] }
   ]
@@ -60,7 +62,8 @@ window.TEORIA.push(
         "SQL analytics endpoint: se crea automáticamente y permite consultar las tablas con T-SQL en modo solo lectura.",
         "Se trabaja con Spark (notebooks) para leer y escribir, y se consume desde Power BI (incluido Direct Lake)."
       ] },
-      { tip: "Lakehouse = Spark para escribir, T-SQL de solo lectura para consultar. Si necesitas DML en T-SQL, la respuesta es warehouse." }
+      { tip: "Lakehouse = Spark para escribir, T-SQL de solo lectura para consultar. Si necesitas DML en T-SQL, la respuesta es warehouse." },
+      {"ul": ["Gestionar el acceso: roles de workspace para colaboradores que necesitan todos los items; compartir a nivel de item para acceso de solo lectura (análisis o informes); RLS y CLS en el SQL analytics endpoint; y, si organizas las tablas en esquemas, permisos a nivel de esquema.", "Base para la analítica inteligente: tablas con esquemas claros, nombres coherentes y columnas descriptivas hacen que los datos sirvan tanto a analistas como a la IA (por ejemplo, los data agents de Fabric IQ consultan el lakehouse a través del SQL analytics endpoint)."]}
     ] },
     { t: "Ingest and transform data in a lakehouse", c: [
       "Hay varias formas de llevar datos al lakehouse, y la elección depende del volumen, la complejidad de la transformación y el perfil de quien lo hace.",
@@ -72,7 +75,8 @@ window.TEORIA.push(
         "Shortcuts: acceder a datos externos sin moverlos."
       ] },
       "Los archivos en Files (CSV, Parquet) se pueden convertir en tablas Delta con la opción 'Load to tables' o con Spark (por ejemplo, leyendo el archivo y guardándolo con saveAsTable).",
-      { tip: "Low-code y analistas → Dataflow Gen2. Volumen y orquestación → pipeline. Lógica compleja → notebook." }
+      { tip: "Low-code y analistas → Dataflow Gen2. Volumen y orquestación → pipeline. Lógica compleja → notebook." },
+      {"ul": ["Transformar datos: un patrón habitual es aterrizar los datos en bruto en Files y luego transformarlos y cargarlos en Tables con las mismas herramientas de ingesta: notebooks (PySpark, SQL, Scala; Copilot puede generar y explicar el código), Dataflows Gen2 (Power Query) o pipelines."]}
     ] },
     { t: "Query and analyze lakehouse data", c: [
       "Los datos de un lakehouse se pueden consultar de varias maneras según el caso.",
@@ -83,6 +87,7 @@ window.TEORIA.push(
         "Se pueden hacer consultas entre items del mismo workspace con nombres de tres partes."
       ] },
       { code: "-- T-SQL sobre el SQL analytics endpoint\nSELECT TOP 10 Category, SUM(Sales) AS Total\nFROM dbo.sales\nGROUP BY Category\nORDER BY Total DESC;" },
+      {"ul": ["Lakehouse Query Explorer: editor de Spark SQL dentro del explorador del lakehouse para inspeccionar datos, probar joins, crear vistas y ver gráficos sin abrir un notebook. A diferencia del SQL analytics endpoint (solo lectura), admite sentencias Spark SQL que modifican datos; permite consultas entre esquemas y entre lakehouses. Para PySpark, código reutilizable o ejecución programada, usa un notebook."]},
       { ej: "Crea un lakehouse, sube un CSV, conviértelo en tabla y consúltalo con T-SQL y con Spark." }
     ] }
   ]

@@ -51,6 +51,16 @@ data/traducciones.js    # títulos de módulos y unidades en español
 
 Todos los enlaces a learn.microsoft.com del temario, las preguntas, la teoría (incluidas las 255 unidades de los módulos) y los recursos se comprobaron el 29/11/2026: 505 URL respondieron 200 y existen los anclajes (#) usados. Los enlaces aka.ms y de comunidad se copiaron tal cual de la guía de estudio oficial.
 
+## Auditoría frente a la ruta oficial (29/11/2026)
+
+Se comparó la pestaña Teoría con el curso oficial **DP-600T00-A** que enlaza la página de certificación ("Prepare for the exam"), usando el catálogo y las páginas de Microsoft Learn:
+
+- **Rutas:** las 5 en el mismo orden (Explore analytics data stores → Design and transform analytics data → Design and manage semantic models → Prepare AI-ready analytics data → Secure and govern analytics data).
+- **Módulos:** los 21 en el mismo orden dentro de cada ruta (5 + 5 + 5 + 3 + 3).
+- **Unidades:** las 168 con la misma URL, el mismo orden y el mismo título oficial, incluidos los nombres exactos de las evaluaciones ("Module assessment", "Knowledge check", "Check your knowledge") y de los ejercicios. Resultado de la comparación automática: 0 diferencias.
+- **Objetivos de aprendizaje:** coinciden con los de cada módulo (traducidos).
+- **Contenido:** cada lección se contrastó con los apartados (h2/h3) de su unidad oficial y se añadieron los subtemas que faltaban (por ejemplo, clones de tabla, tablas de staging, Lakehouse Query Explorer, update policies de KQL, SCD tipo 6, junk dimensions, Modern Query Evaluator, query scale-out, SemPy, agregaciones automáticas). Donde el módulo de formación y la documentación no coinciden, se sigue la documentación y se indica en la lección.
+
 ## Nota sobre el contenido
 
 Las lecciones son resúmenes propios (no copia del texto de Microsoft), contrastados con la documentación oficial. Para el texto completo, los laboratorios y las evaluaciones, usa los enlaces a Microsoft Learn de cada módulo y habilidad.

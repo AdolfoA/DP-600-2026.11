@@ -19,7 +19,8 @@ window.TEORIA.push(
         "Shortcuts: referencias a datos de otra ubicación (otro item, ADLS Gen2, Amazon S3…) sin copiarlos.",
         "Gobernanza integrada: el acceso se controla con roles de workspace, permisos de item y seguridad de OneLake."
       ] },
-      { tip: "OneLake = 'OneDrive para datos': una sola copia, formato Delta/Parquet abierto, accesible desde todos los motores." }
+      { tip: "OneLake = 'OneDrive para datos': una sola copia, formato Delta/Parquet abierto, accesible desde todos los motores." },
+      {"ul": ["Cómo llegan los datos a OneLake: mirroring (réplica continua de bases externas como Azure SQL, Cosmos DB o Snowflake), pipelines (movimiento por lotes), dataflows (Power Query), eventstreams (tiempo real), shortcuts (referencias sin copia a ADLS, S3, GCS o Dataverse) y subida directa de archivos.", "Qué implica para el descubrimiento: como todos los datos de Fabric viven en OneLake, no hay que buscar en cuentas de almacenamiento separadas; existe un único lugar para descubrir lo que guarda la organización."]}
     ] },
     { t: "Browse and connect to data in OneLake", c: [
       "El OneLake catalog permite descubrir y conectarse a datos de todos los workspaces a los que tienes acceso.",
@@ -74,15 +75,18 @@ window.TEORIA.push(
         "Orígenes: servicios de mensajería, bases de datos con captura de cambios, eventos de Fabric y otros.",
         "Transformaciones en el flujo: filtrar, agregar por ventanas de tiempo, agrupar, unir y gestionar campos.",
         "Destinos: eventhouse (base KQL), lakehouse, Activator u otros flujos derivados."
-      ] }
+      ] },
+      {"ul": ["Ingesta directa en una KQL database del eventhouse: desde archivos locales, Azure Storage, Amazon S3, Azure Event Hubs, OneLake y otros, mediante conectores o la opción Get data.", "Update policies: con ingesta directa, los datos llegan primero a la tabla y luego una update policy (que se dispara al escribir datos nuevos) ejecuta una consulta que los transforma y guarda el resultado en una tabla de destino. Es distinto de las transformaciones del eventstream, que ocurren antes de llegar al destino."]}
     ] },
     { t: "Store and query real-time data", c: [
       "Un eventhouse contiene una o varias bases de datos KQL optimizadas para datos de series temporales y logs, con ingesta rápida y consultas muy veloces. Se consultan con Kusto Query Language (KQL).",
       { code: "Telemetria\n| where Timestamp > ago(1h)\n| summarize Eventos = count(), Promedio = avg(Valor) by bin(Timestamp, 5m), Sensor\n| order by Timestamp asc" },
-      "KQL se escribe como una cadena de operadores unidos con |: where filtra, summarize agrega, project selecciona columnas, take limita filas."
+      "KQL se escribe como una cadena de operadores unidos con |: where filtra, summarize agrega, project selecciona columnas, take limita filas.",
+      {"ul": ["Comandos de administración para automatizar: update policies (transformar datos a medida que llegan), materialized views (resúmenes precalculados) y stored functions (lógica de consulta reutilizable).", "Usar SQL: las KQL databases admiten un subconjunto de T-SQL, por ejemplo SELECT TOP 10 * FROM stock;", "Copilot para Real-Time Intelligence: genera consultas KQL a partir de preguntas en lenguaje natural."]}
     ] },
     { t: "Visualize real-time data", c: [
-      "Los Real-Time Dashboards muestran datos de bases KQL en teselas (tiles) basadas en consultas, con actualización automática y parámetros que filtran todas las teselas a la vez. Son distintos de los informes de Power BI, pensados para datos que cambian de forma continua."
+      "Los Real-Time Dashboards muestran datos de bases KQL en teselas (tiles) basadas en consultas, con actualización automática y parámetros que filtran todas las teselas a la vez. Son distintos de los informes de Power BI, pensados para datos que cambian de forma continua.",
+      {"ul": ["También puedes crear informes de Power BI sobre los datos de una KQL database."]}
     ] },
     { t: "Automate actions", c: [
       "Activator vigila datos (flujos, tablas KQL, informes) y ejecuta acciones cuando se cumple una condición definida en una regla.",
@@ -90,6 +94,7 @@ window.TEORIA.push(
         "Acciones: enviar un correo o un mensaje de Teams, lanzar un flujo de Power Automate o ejecutar un item de Fabric.",
         "Se usa también para reaccionar a eventos de trabajos de Fabric, como el fallo de un pipeline."
       ] },
+      {"ul": ["Conceptos clave de Activator: Events (cada registro del flujo es un evento en un momento dado), Objects (la entidad de negocio que representan, como un pedido o un sensor), Properties (campos que describen el estado del objeto, como la temperatura) y Rules (condiciones que disparan acciones)."]},
       { ej: "Haz el ejercicio 'Get started with Real-Time Intelligence in Microsoft Fabric'." }
     ] }
   ]
@@ -110,7 +115,8 @@ window.TEORIA.push(
         ["Lenguaje principal", "Spark (PySpark, Spark SQL); T-SQL de solo lectura vía endpoint", "T-SQL completo", "KQL (también un subconjunto de T-SQL)"],
         ["Escritura", "Spark", "T-SQL (DML transaccional)", "Ingesta en streaming o por lotes, orientada a anexar"],
         ["Perfil típico", "Data engineers y data scientists", "Desarrolladores SQL y analistas", "Analistas de telemetría y tiempo real"]
-      ] }
+      ] },
+      {"ul": ["Cómo se conectan a través de OneLake: los tres escriben en OneLake, así que no hay que copiar datos entre ellos. Puntos de integración: shortcuts entre almacenes, consultas entre bases de datos en el warehouse con nombres de tres partes y el SQL analytics endpoint del lakehouse, que expone las tablas Delta para T-SQL y Direct Lake.", "Diseño pensando en la IA: el lakehouse es el lugar natural para datos de entrenamiento de ML y feature stores (notebooks de Spark; Semantic Link/SemPy conecta con los semantic models) y admite datos no estructurados y vectores; los tres almacenes se integran con Copilot."]}
     ] },
     { t: "Evaluate lakehouse capabilities", c: [
       { ul: [
@@ -158,7 +164,8 @@ window.TEORIA.push(
         "Esquema copo de nieve: las dimensiones se normalizan en varias tablas relacionadas (por ejemplo, Producto → Subcategoría → Categoría). Ahorra espacio pero añade joins.",
         "Constelación de hechos: varias tablas de hechos que comparten dimensiones conformadas (como Fecha o Cliente)."
       ] },
-      { tip: "Para Power BI y Direct Lake se prefiere la estrella: menos relaciones y mejor rendimiento." }
+      { tip: "Para Power BI y Direct Lake se prefiere la estrella: menos relaciones y mejor rendimiento." },
+      {"ul": ["Elegir el tipo de esquema: estrella para la mayoría de cargas analíticas, semantic models de Power BI y escenarios de IA (a cambio de algo de redundancia); copo de nieve para dimensiones muy grandes con jerarquías compartidas a distintos niveles de grano (más joins y consultas más complejas). Al crecer, aparecen varias estrellas que comparten dimensiones conformadas.", "Modelos dimensionales como base para la IA: Copilot responde mejor sobre esquemas en estrella claros, y la ontología de Fabric IQ se corresponde con el modelo: los tipos de entidad equivalen a dimensiones y las propiedades a sus atributos."]}
     ] },
     { t: "Design fact tables", c: [
       "Una tabla de hechos registra un proceso de negocio (ventas, pedidos, envíos). Lo primero que se decide es el grano: qué representa exactamente una fila (por ejemplo, una línea de pedido).",
@@ -168,7 +175,8 @@ window.TEORIA.push(
         "Tipos: transaccional (una fila por evento), instantánea periódica (foto cada periodo) e instantánea acumulativa (una fila que se actualiza a medida que avanza el proceso).",
         "Dimensión degenerada: un identificador como el número de pedido que se guarda en el hecho sin tabla de dimensión propia."
       ] },
-      { tip: "Declarar el grano primero evita mezclar niveles de detalle y resultados duplicados." }
+      { tip: "Declarar el grano primero evita mezclar niveles de detalle y resultados duplicados." },
+      {"ul": ["Convenciones de nombres: prefijos como f_ o Fact_ (por ejemplo, Fact_Sales) para distinguir los hechos de las dimensiones.", "Tablas de hechos sin medidas (factless): registran sucesos sin valores numéricos (un alumno asiste a una clase, una promoción se aplica a un producto); se analizan contando filas.", "Tablas de hechos agregadas: guardan resúmenes precalculados a un grano mayor (por ejemplo, ventas mensuales a partir de las diarias) para acelerar consultas frecuentes; en Power BI, las agregaciones definidas por el usuario consiguen un efecto similar."]}
     ] },
     { t: "Design dimension tables", c: [
       { ul: [
@@ -179,7 +187,8 @@ window.TEORIA.push(
         "Dimensiones con rol (role-playing): una misma dimensión (Fecha) usada con varios roles (fecha de pedido, de envío).",
         "Tabla puente (bridge): resuelve relaciones muchos-a-muchos entre un hecho y una dimensión (por ejemplo, un pedido con varios vendedores)."
       ] },
-      "Desnormalizar significa traer a la dimensión los atributos de tablas relacionadas para evitar joins en consulta."
+      "Desnormalizar significa traer a la dimensión los atributos de tablas relacionadas para evitar joins en consulta.",
+      {"ul": ["Junk dimensions: agrupan varias dimensiones pequeñas e independientes de baja cardinalidad (indicadores, estados de pedido, grupos de edad) en una sola tabla con clave sustituta; reducen el número de dimensiones y de claves foráneas en el hecho.", "Convenciones de nombres: prefijos como d_ o Dim_ (por ejemplo, Dim_Customer)."]}
     ] },
     { t: "Implement slowly changing dimensions", c: [
       "Las dimensiones de cambio lento (SCD) gestionan los cambios en los atributos de una dimensión a lo largo del tiempo.",
@@ -192,6 +201,7 @@ window.TEORIA.push(
       ] },
       { code: "-- SCD tipo 2 (patrón en dos pasos)\n-- 1) Cerrar la versión vigente de los clientes que cambiaron de ciudad\nUPDATE d SET EndDate = SYSDATETIME(), IsCurrent = 0\nFROM dbo.DimCliente d\nJOIN stg.Cliente s ON s.CustomerID = d.CustomerID\nWHERE d.IsCurrent = 1 AND d.City <> s.City;\n\n-- 2) Insertar nueva versión para los cambiados y los clientes nuevos\nINSERT INTO dbo.DimCliente (CustomerID, Name, City, StartDate, EndDate, IsCurrent)\nSELECT s.CustomerID, s.Name, s.City, SYSDATETIME(), NULL, 1\nFROM stg.Cliente s\nLEFT JOIN dbo.DimCliente d ON d.CustomerID = s.CustomerID AND d.IsCurrent = 1\nWHERE d.CustomerID IS NULL;" },
       { tip: "Historial completo = tipo 2. Corrección sin historial = tipo 1. Los hechos referencian la clave sustituta de la versión vigente al momento del evento." },
+      {"ul": ["Tipo 6 (híbrido): combina los tipos 1, 2 y 3: conserva el historial completo (tipo 2), guarda el valor actual en todas las filas (tipo 1) y el valor anterior (tipo 3). Permite consultar el contexto histórico y el actual desde cualquier versión, a costa de un ETL más complejo.", "Compromisos de implementación: el tipo 2 hace crecer la tabla; unir hechos con dimensiones tipo 2 exige fechas de vigencia o el indicador de fila actual; los tipos 2 y 6 requieren un ETL más sofisticado. La elección debe venir de las necesidades del negocio."]},
       { ej: "Haz el ejercicio 'Design and implement a dimensional model': crea una dimensión con SCD tipo 2 y comprueba el historial tras un cambio." }
     ] }
   ]
@@ -209,7 +219,8 @@ window.TEORIA.push(
         "Cada consulta puede tener su propio destino (lakehouse, warehouse, otros) con modo de actualización reemplazar o anexar.",
         "Se puede ejecutar por programación o como actividad de un pipeline.",
         "Guarda un registro de los pasos aplicados (lenguaje M) que se puede revisar y reutilizar."
-      ] }
+      ] },
+      {"ul": ["Tipos de dataflow: Dataflows Gen2 (Fabric; destinos lakehouse y warehouse, mejor rendimiento, Copilot), Dataflows Gen1 (Power BI, heredados, almacenamiento interno) y dataflows de Power Platform (Power Apps y Power Automate). Para proyectos nuevos en Fabric, Gen2.", "Cuándo considerar otras opciones: lógica compleja o procesamiento a gran escala → notebooks de Spark; procedimientos almacenados, joins complejos o DML → T-SQL en el warehouse. La decisión depende a menudo de las habilidades del equipo."]}
     ] },
     { t: "Transform data with Power Query", c: [
       "Las transformaciones más habituales y su equivalente en limpieza de datos:",
@@ -221,7 +232,8 @@ window.TEORIA.push(
         "Agrupar por (group by) con agregaciones; pivotar y despivotar.",
         "Combinar consultas: merge (join con distintos tipos) y append (unión de filas)."
       ] },
-      { tip: "Merge = unir columnas de dos consultas (join). Append = apilar filas de consultas con la misma estructura (union)." }
+      { tip: "Merge = unir columnas de dos consultas (join). Append = apilar filas de consultas con la misma estructura (union)." },
+      {"ul": ["Lenguaje M: cada paso de la interfaz genera código M, visible y editable en el Advanced Editor; escribir M directamente es útil para funciones personalizadas reutilizables y parametrización.", "Copilot para Dataflow Gen2: genera pasos de transformación a partir de instrucciones en lenguaje natural (por ejemplo, 'quita las filas con Status nulo').", "Exportar resultados de la consulta (Home → Export data, a CSV o Excel) para validar transformaciones y compartir muestras."]}
     ] },
     { t: "Optimize Dataflows Gen2 performance", c: [
       "El rendimiento depende sobre todo del query folding: Power Query traduce los pasos a una consulta que ejecuta el origen, en lugar de traer todos los datos y transformarlos localmente.",
@@ -232,6 +244,7 @@ window.TEORIA.push(
         "El staging permite que las transformaciones se ejecuten en un motor de cómputo más potente con datos intermedios.",
         "Filtrar y reducir columnas lo antes posible disminuye el volumen que se procesa."
       ] },
+      {"ul": ["Modern Query Evaluator: motor de evaluación activado por defecto en Dataflow Gen2 que acelera los refrescos con joins, group by y conversiones de tipo, y hace la ejecución más predecible.", "Pasos solo de vista previa (Enable only in previews): se ejecutan al diseñar pero se excluyen del refresco; sirven para muestrear o limitar filas mientras desarrollas sin cambiar la salida de producción."]},
       { ej: "Haz el ejercicio 'Transform data with Dataflows Gen2': aplica transformaciones, revisa el folding y carga el resultado en un lakehouse." }
     ] }
   ]
@@ -250,7 +263,8 @@ window.TEORIA.push(
         "Lakehouse por defecto: las rutas Files/ y Tables/ se resuelven contra él.",
         "Se puede leer de un warehouse desde Spark con un conector específico de Fabric (por ejemplo, spark.read.synapsesql con el nombre de tres partes), según la versión del runtime.",
         "Se programan o se incluyen en un pipeline como actividad Notebook."
-      ] }
+      ] },
+      {"ul": ["Patrones de desarrollo: desarrollo interactivo celda a celda; notebooks parametrizados (una celda de parámetros cuyos valores inyecta el proceso que llama, como un pipeline); y ejecución programada u orquestada."]}
     ] },
     { t: "Shape and clean data", c: [
       { code: "from pyspark.sql.functions import col, trim, lower, when, to_date, coalesce, lit\n\ndf = spark.read.table('bronze_ventas')\nclean = (df\n  .withColumn('Email', lower(trim(col('Email'))))\n  .withColumn('Fecha', to_date(col('Fecha'), 'yyyy-MM-dd'))\n  .withColumn('Importe', col('Importe').cast('decimal(18,2)'))\n  .withColumn('Canal', coalesce(col('Canal'), lit('Desconocido')))\n  .filter(col('Importe').isNotNull())\n  .dropDuplicates(['PedidoID']))" },
@@ -268,7 +282,8 @@ window.TEORIA.push(
         "Tipos de join: inner, left, right, full, left_semi y left_anti.",
         "union exige el mismo número de columnas; unionByName alinea por nombre.",
         "El mismo resultado se puede escribir en Spark SQL (%%sql) con JOIN, GROUP BY y funciones de ventana."
-      ] }
+      ] },
+      {"ul": ["CTE: en Spark SQL, WITH ... AS divide consultas complejas en pasos con nombre; en PySpark se logra encadenando DataFrames intermedios.", "Pivotar: groupBy('product').pivot('quarter', ['Q1','Q2','Q3','Q4']).sum('amount'); indicar los valores del pivot evita que Spark tenga que leerlos primero y mejora el rendimiento."]}
     ] },
     { t: "Write and size Delta tables", c: [
       "Al escribir en Delta hay que cuidar el modo de escritura y el tamaño de los archivos resultantes.",
@@ -280,6 +295,7 @@ window.TEORIA.push(
         "No sobre-particionar: demasiadas particiones generan archivos pequeños.",
         "Con V-Order activado, las lecturas posteriores en Spark, SQL y Power BI son más rápidas."
       ] },
+      {"ul": ["Funciones de Delta: transacciones ACID (una escritura se completa o se revierte entera), schema enforcement (rechaza escrituras con columnas o tipos que no coinciden) y V-Order (optimización de Parquet al escribir que acelera las lecturas)."]},
       { ej: "Haz el ejercicio 'Transform data with notebooks': limpia, combina y escribe una tabla Delta, y revisa el número de archivos." }
     ] }
   ]
@@ -312,7 +328,8 @@ window.TEORIA.push(
       { ul: [
         "Admiten parámetros, transacciones y manejo de errores con TRY/CATCH.",
         "Se invocan desde un pipeline con la actividad Stored procedure y se programan con el pipeline."
-      ] }
+      ] },
+      {"tabla": [["Patrón de carga", "Descripción", "Cuándo"], ["Carga completa", "Borrar todo y recargar", "Tablas pequeñas o cambios impredecibles en el origen"], ["Incremental", "Procesar solo lo nuevo o cambiado desde la última ejecución", "Tablas grandes que cambian poco"], ["Merge (upsert)", "Insertar nuevas y actualizar existentes en una operación", "Dimensiones que deben mantenerse al día"]]}
     ] },
     { t: "Implement dimensional tables", c: [
       "Las tablas de dimensión y de hechos se crean con CREATE TABLE. En el warehouse de Fabric las claves primarias y foráneas se pueden declarar, pero no se imponen (NOT ENFORCED).",
@@ -323,6 +340,7 @@ window.TEORIA.push(
         "Las dimensiones SCD tipo 2 usan columnas de fechas de vigencia e indicador de fila actual."
       ] },
       { tip: "Como no se imponen las restricciones, la integridad referencial debe garantizarse en la lógica de carga." },
+      {"ul": ["Clones de tabla para desarrollo y pruebas: CREATE TABLE fact.sales_dev AS CLONE OF fact.sales; crea una referencia sin copia; al modificar el clon solo se escriben los cambios. Valida la lógica sobre el clon antes de aplicarla en producción."]},
       { ej: "Haz el ejercicio 'Transform data with T-SQL': crea una vista, un procedimiento y una dimensión en tu warehouse." }
     ] }
   ]
