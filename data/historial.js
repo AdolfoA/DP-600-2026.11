@@ -1,6 +1,20 @@
 // Generado por tools/gen_historial.sh
 window.HISTORIAL = [
  {
+  "sha": "26b8fdbb4ebdd9f647a7d6de6f84e13e4443528b",
+  "autor": "Claude",
+  "fecha": "2026-11-29T23:06:58-04:00",
+  "msg": "Teoría alineada con el curso oficial DP-600T00-A (auditoría de rutas, módulos y unidades)",
+  "cuerpo": "- Comparación automática con Microsoft Learn: 5 rutas, 21 módulos y 168 unidades\n  con el mismo orden, URL y título oficial (0 diferencias).\n- Títulos oficiales de evaluaciones y ejercicios en unidades.js (campo n).\n- 47 lecciones completadas con los subtemas de su unidad oficial que faltaban\n  (clones y staging en el warehouse, Lakehouse Query Explorer, update policies y\n  comandos de administración en KQL, SCD tipo 6, junk dimensions, Modern Query\n  Evaluator, query scale-out, SemPy, agregaciones automáticas, entre otros).\n- Correcciones: M21 explica los tres niveles de evaluación de acceso; M15 indica\n  que los calculation groups también se crean en Power BI Desktop; fallback de\n  Direct Lake on SQL actualizada; nota sobre la discrepancia de RLS sin rol.\n- README: sección de auditoría."
+ },
+ {
+  "sha": "68e9f1b98e16aa521b51b728740c12dda1098831",
+  "autor": "Claude",
+  "fecha": "2026-11-29T22:00:38-04:00",
+  "msg": "Actualiza instantánea del historial",
+  "cuerpo": ""
+ },
+ {
   "sha": "ee9ce6684f5e381bf9b4c91c600fdf49dfb3eaa1",
   "autor": "Claude",
   "fecha": "2026-11-29T22:00:38-04:00",
