@@ -43,6 +43,7 @@ data/traducciones.js    # títulos de módulos y unidades en español
 ## Añadir contenido
 
 - **Preguntas**: añade una fila al final de la sección correspondiente en `data/preguntas_dN.js` con `[sección, pregunta, [opciones], [índices correctos], explicación, documentación]`. La documentación es una ruta de `learn.microsoft.com/en-us/` (por ejemplo `fabric/governance/impact-analysis`) o una URL completa. Con dos o más índices correctos, la pregunta pasa a ser de selección múltiple. Añádelas al final de su sección para no cambiar los id de las existentes.
+- **Versión de caché**: al publicar cambios, sube el número `?v=` de las etiquetas `<script>` de `index.html` para que los navegadores no mezclen archivos nuevos y antiguos.
 - **Temario**: si Microsoft actualiza la guía, edita `data/temario.js` (habilidades y `docs`), `data/temario_es.js` y los campos `actualizado` (fecha del temario) y `revisado` (fecha de la última revisión).
 - **Teoría**: cada módulo declara en `habilidades` los id de las habilidades que cubre (`s1.1` … `s7.5`).
 
