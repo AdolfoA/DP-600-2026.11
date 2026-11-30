@@ -1,6 +1,20 @@
 // Generado por tools/gen_historial.sh
 window.HISTORIAL = [
  {
+  "sha": "d711d27e6d5ef73575a3e5977d7358ca8ee1e788",
+  "autor": "Claude",
+  "fecha": "2026-11-29T21:58:39-04:00",
+  "msg": "Temario DP-600 del 19/10/2026: 3 dominios, 41 habilidades y documentación oficial por habilidad",
+  "cuerpo": "- Temario reescrito según la guía vigente (Maintain 25–30%, Prepare data 45–50%,\n  Implement and manage semantic models 25–30%), con notas revisadas y 198 enlaces\n  verificados a Microsoft Learn (versión EN y ES) en cada habilidad.\n- Banco de preguntas nuevo: 156 preguntas por dominio (preguntas_d1/d2/d3.js),\n  ponderadas por peso, con id estables y enlace a la documentación que las respalda.\n  Incluye KQL, Visual query editor, OneLake catalog/Real-Time hub, OneLake integration,\n  endorsement, Direct Lake on OneLake vs. on SQL, DirectLakeBehavior y TABLETRAITS.\n- Teoría remapeada a las habilidades nuevas; complementos MX1–MX4 reescritos\n  (seguridad y gobierno, obtener datos, consultas SQL/KQL/DAX, Direct Lake).\n  M12, M20 y M23 marcados como fuera del temario. Corrige URLs en-gb y la de M22.\n- Simulacro de 50 preguntas en 100 minutos con los pesos oficiales.\n- Recursos: enlaces de la guía de estudio (sandbox, puntuación, renovación,\n  adaptaciones, comunidad, vídeos) e índice de documentación por habilidad.\n- Progreso v2 con migración desde v1 (conserva lecciones leídas y simulacros).\n- 505 URL de learn.microsoft.com comprobadas (200 y anclajes existentes)."
+ },
+ {
+  "sha": "17197b092885b67eeb8486d8a9c8e37ca0c857f1",
+  "autor": "Claude",
+  "fecha": "2026-11-06T17:09:51-04:00",
+  "msg": "Actualiza instantánea del historial",
+  "cuerpo": ""
+ },
+ {
   "sha": "932802e76db59b36b89079b61c716c79c965e766",
   "autor": "Claude",
   "fecha": "2026-11-06T17:09:50-04:00",
