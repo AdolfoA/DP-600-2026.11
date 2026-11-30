@@ -6,7 +6,7 @@ window.TEORIA.push(
   id: "m08", ruta: "Implement a data warehouse with Microsoft Fabric", titulo: "Get started with data warehouses in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/get-started-data-warehouse/",
   objetivos: ["Describir conceptos de data warehouse y fundamentos del modelado dimensional.", "Crear tablas, cargar datos y entender los métodos de ingesta en un warehouse de Fabric.", "Consultar y transformar datos con T-SQL y el visual query editor.", "Modelar los datos del warehouse para informes y consumo posterior.", "Proteger y monitorizar un warehouse."],
-  habilidades: ["s4.4", "s6.2", "s6.3", "s11.2"],
+  habilidades: ["s3.4", "s4.1", "s4.3", "s5.2"],
   unidades: [
     { t: "Understand data warehouses", c: [
       "Un data warehouse es un almacén analítico con esquema relacional pensado para consultas SQL sobre grandes volúmenes. Se diferencia de una base transaccional (OLTP) en que está optimizado para lectura y agregación (OLAP).",
@@ -65,7 +65,7 @@ window.TEORIA.push(
   id: "m09", ruta: "Implement a data warehouse with Microsoft Fabric", titulo: "Load data into a Microsoft Fabric data warehouse",
   url: "https://learn.microsoft.com/en-us/training/modules/load-data-into-microsoft-fabric-data-warehouse/",
   objetivos: ["Identificar cuándo usar cargas completas frente a incrementales.", "Describir cómo los Copy jobs de los pipelines ingieren datos en un warehouse.", "Explicar cómo COPY, CTAS e INSERT...SELECT cargan datos con T-SQL.", "Describir cómo Dataflow Gen2 importa y transforma datos antes de cargarlos."],
-  habilidades: ["s5.1", "s5.2", "s5.3", "s6.2", "s6.6", "s6.1"],
+  habilidades: ["s3.3", "s4.3", "s4.6", "s4.7"],
   unidades: [
     { t: "Explore data load strategies", c: [
       "Antes de elegir herramienta hay que decidir la estrategia de carga.",
@@ -109,7 +109,7 @@ window.TEORIA.push(
   id: "m10", ruta: "Implement a data warehouse with Microsoft Fabric", titulo: "Query a data warehouse in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/query-data-warehouse-microsoft-fabric/",
   objetivos: ["Usar el editor SQL para escribir y ejecutar consultas T-SQL.", "Construir consultas con el editor visual sin código.", "Conectar desde SQL Server Management Studio con autenticación de Microsoft Entra ID."],
-  habilidades: ["s11.2", "s11.1", "s4.4"],
+  habilidades: ["s5.1", "s5.2", "s4.1"],
   unidades: [
     { t: "Query data", c: [
       "El warehouse expone un endpoint T-SQL (protocolo TDS) al que se puede conectar desde el portal de Fabric o desde herramientas cliente. Admite consultas analíticas con joins, agregaciones, funciones de ventana y expresiones de tabla comunes.",
@@ -145,7 +145,7 @@ window.TEORIA.push(
   id: "m11", ruta: "Implement a data warehouse with Microsoft Fabric", titulo: "Get started with Copilot in Microsoft Fabric for Data Warehouse",
   url: "https://learn.microsoft.com/en-us/training/modules/get-started-copilot-fabric-data-warehouse/",
   objetivos: ["Usar el chat de IA, las sugerencias en línea y las acciones rápidas para generar, refinar, explicar y corregir T-SQL.", "Aplicar buenas prácticas al escribir prompts."],
-  habilidades: ["s11.2"],
+  habilidades: ["s5.2"],
   unidades: [
     { t: "Use Copilot code completion in Microsoft Fabric's Data Warehouse", c: [
       "Copilot es un asistente de IA integrado en el editor SQL del warehouse. La finalización de código ofrece sugerencias en línea mientras escribes T-SQL: completa sentencias a partir del contexto (nombres de tablas y columnas, comentarios) y se acepta o se descarta con el teclado.",
@@ -169,9 +169,10 @@ window.TEORIA.push(
   id: "m12", ruta: "Implement a data warehouse with Microsoft Fabric", titulo: "Monitor a Microsoft Fabric data warehouse",
   url: "https://learn.microsoft.com/en-us/training/modules/monitor-fabric-data-warehouse/",
   objetivos: ["Monitorizar el uso de capacity units con la app Microsoft Fabric Capacity Metrics.", "Monitorizar la actividad actual con vistas de gestión dinámica (DMV).", "Monitorizar tendencias de consultas con las vistas de query insights."],
-  habilidades: ["s7.1", "s2.5"],
+  habilidades: [],
   unidades: [
     { t: "Monitor capacity metrics", c: [
+      "Nota: este módulo cubría habilidades del temario anterior (capacidad, monitorización, administración del tenant) que ya no aparecen en la guía vigente del 19/10/2026. Se conserva como lectura de contexto; no le dediques tiempo de estudio prioritario.",
       "La Microsoft Fabric Capacity Metrics app muestra el consumo de capacity units (CU) de una capacidad: qué items y operaciones consumen más, picos de uso y señales de saturación.",
       { ul: [
         "Se instala desde AppSource y la usan los administradores de la capacidad.",
@@ -207,7 +208,7 @@ window.TEORIA.push(
   id: "m13", ruta: "Implement a data warehouse with Microsoft Fabric", titulo: "Secure a Microsoft Fabric data warehouse",
   url: "https://learn.microsoft.com/en-us/training/modules/secure-data-warehouse-in-microsoft-fabric/",
   objetivos: ["Identificar las capas de seguridad de un warehouse.", "Describir cómo el enmascaramiento dinámico oculta valores sensibles.", "Explicar cómo la seguridad a nivel de fila restringe filas por usuario.", "Describir cómo la seguridad a nivel de columna controla el acceso a columnas.", "Explicar cómo los permisos SQL granulares controlan el acceso a objetos."],
-  habilidades: ["s2.1", "s2.2", "s8.9"],
+  habilidades: ["s1.1", "s1.2", "s1.3"],
   unidades: [
     { t: "Explore dynamic data masking", c: [
       "El enmascaramiento dinámico (DDM) oculta parcial o totalmente el valor de una columna a los usuarios sin permiso de ver el dato real. Los datos almacenados no cambian; solo se enmascara el resultado de la consulta.",

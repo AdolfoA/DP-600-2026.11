@@ -8,7 +8,7 @@ window.TEORIA.push(
   id: "m24", ruta: "", titulo: "Discover and connect to data in OneLake",
   url: "https://learn.microsoft.com/en-us/training/modules/discover-data-onelake/",
   objetivos: ["Describir la arquitectura y las capacidades de OneLake.", "Explorar y conectarse a datos con el OneLake catalog.", "Descubrir datos en streaming en el Real-Time hub."],
-  habilidades: ["s4.2", "s1.1"],
+  habilidades: ["s3.2", "s3.3", "s3.5"],
   unidades: [
     { t: "Understand OneLake", c: [
       "OneLake es la capa de almacenamiento unificada de Fabric: un único lago lógico por tenant, disponible de forma automática, al que acceden todas las experiencias.",
@@ -46,7 +46,7 @@ window.TEORIA.push(
   id: "m25", ruta: "", titulo: "Get started with Real-Time Intelligence in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/get-started-kusto-fabric/",
   objetivos: ["Describir analítica en tiempo real, flujos (streams) y eventos.", "Entender los componentes de Real-Time Intelligence en Fabric.", "Ingerir y transformar datos en movimiento.", "Almacenar y consultar datos en bases de datos KQL.", "Visualizar datos en streaming con Real-Time Dashboards.", "Automatizar acciones con Activator."],
-  habilidades: [],
+  habilidades: ["s3.2", "s3.4", "s3.5", "s5.3"],
   unidades: [
     { t: "What is real-time data analytics?", c: [
       "Los datos en tiempo real son eventos que se generan de forma continua (lecturas de sensores, clics, transacciones, registros). En lugar de procesarlos por lotes horas después, se procesan al llegar para detectar patrones y reaccionar de inmediato.",
@@ -55,7 +55,7 @@ window.TEORIA.push(
         "Flujo (stream): secuencia continua de eventos.",
         "Casos de uso: monitorización de dispositivos, detección de fraude, telemetría de aplicaciones, alertas operativas."
       ] },
-      "Nota: este módulo forma parte del syllabus del curso, pero la guía de estudio del examen no lista habilidades específicas de Real-Time Intelligence; sirve sobre todo para elegir correctamente el almacén de datos (módulo siguiente de la ruta de diseño)."
+      "Nota: la guía vigente (19/10/2026) evalúa Real-Time Intelligence en varias habilidades: descubrir datos con el Real-Time hub, elegir el almacén (Eventhouse), OneLake integration para Eventhouse y consultar con KQL. El complemento MX3 desarrolla KQL y el MX2 la OneLake availability."
     ] },
     { t: "Real-Time Intelligence in Microsoft Fabric", c: [
       "Real-Time Intelligence (RTI) agrupa en Fabric las capacidades para ingerir, procesar, almacenar, visualizar y actuar sobre datos en movimiento.",
@@ -100,7 +100,7 @@ window.TEORIA.push(
   id: "m26", ruta: "", titulo: "Choose data stores in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/choose-data-store-fabric/",
   objetivos: ["Describir las opciones de almacén de datos analítico en Fabric.", "Evaluar las capacidades de lakehouse, warehouse y eventhouse.", "Elegir el almacén adecuado para un escenario de negocio."],
-  habilidades: ["s1.1", "s4.1"],
+  habilidades: ["s3.4", "s3.3"],
   unidades: [
     { t: "Describe analytical data store options", c: [
       "Fabric ofrece tres almacenes analíticos principales. Todos guardan sus datos en OneLake y pueden convivir en la misma solución. La elección depende de cuatro factores: el formato de los datos, el lenguaje de consulta, el patrón de escritura y las habilidades del equipo.",
@@ -150,7 +150,7 @@ window.TEORIA.push(
   id: "m27", ruta: "", titulo: "Design dimensional models for analytics in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/design-dimensional-models-fabric/",
   objetivos: ["Describir los tipos de esquema dimensional para analítica.", "Diseñar tablas de hechos para procesos de negocio.", "Diseñar tablas de dimensión para atributos descriptivos.", "Implementar patrones de dimensiones de cambio lento."],
-  habilidades: ["s6.2", "s6.3", "s6.4", "s4.5"],
+  habilidades: ["s4.3", "s4.4", "s4.2", "s6.2"],
   unidades: [
     { t: "Describe dimensional schema types", c: [
       { ul: [
@@ -201,7 +201,7 @@ window.TEORIA.push(
   id: "m28", ruta: "", titulo: "Transform data using Dataflows Gen2 in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-dataflows/",
   objetivos: ["Crear y configurar Dataflows Gen2 en Fabric.", "Aplicar transformaciones de Power Query para preparar datos.", "Optimizar el rendimiento del dataflow con query folding.", "Cargar los datos transformados en destinos lakehouse o warehouse."],
-  habilidades: ["s6.1", "s6.6", "s6.7", "s6.8", "s6.9", "s7.1", "s7.2", "s4.1"],
+  habilidades: ["s3.1", "s4.2", "s4.4", "s4.5", "s4.6", "s4.7", "s4.8", "s4.9"],
   unidades: [
     { t: "Understand Dataflows Gen2", c: [
       "Dataflow Gen2 es la experiencia low-code de Power Query Online dentro de Data Factory en Fabric. Se crea desde un workspace, se conecta a un origen y se construye una o varias consultas con pasos de transformación.",
@@ -241,7 +241,7 @@ window.TEORIA.push(
   id: "m29", ruta: "", titulo: "Transform data using notebooks in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-notebooks/",
   objetivos: ["Describir los notebooks en Microsoft Fabric.", "Dar forma y limpiar datos con Spark SQL y PySpark.", "Combinar y agregar datos con Spark SQL y PySpark.", "Escribir tablas Delta con un tamaño adecuado."],
-  habilidades: ["s6.5", "s6.6", "s6.7", "s6.8", "s6.9", "s7.1", "s7.3", "s4.1"],
+  habilidades: ["s4.2", "s4.5", "s4.6", "s4.7", "s4.8", "s4.9"],
   unidades: [
     { t: "Describe notebooks in Fabric", c: [
       "Un notebook de Fabric es un entorno interactivo de código y texto sobre Spark. Se asocia a un lakehouse y puede leer de otros almacenes.",
@@ -289,7 +289,7 @@ window.TEORIA.push(
   id: "m30", ruta: "", titulo: "Transform data using T-SQL in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-tsql/",
   objetivos: ["Transformar datos del warehouse con consultas T-SQL.", "Crear vistas con lógica de transformación reutilizable.", "Construir procedimientos almacenados para procesamiento repetible.", "Implementar tablas dimensionales en un warehouse."],
-  habilidades: ["s4.4", "s6.2", "s6.5", "s6.6", "s6.8", "s6.9", "s6.1"],
+  habilidades: ["s4.1", "s4.3", "s4.5", "s4.6", "s4.7", "s4.8", "s4.9"],
   unidades: [
     { t: "Transform data with T-SQL queries", c: [
       "En un warehouse, la transformación se hace con T-SQL estándar.",
@@ -333,10 +333,10 @@ window.TEORIA.push(
   id: "m31", ruta: "", titulo: "Prepare semantic models for AI in Power BI and Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/",
   objetivos: ["Explicar cómo el contexto del semantic model guía las respuestas de Copilot.", "Diseñar una capa gold enfocada al consumo por IA.", "Elegir el control de 'Prep for AI' adecuado según el fallo del modelo.", "Decidir cuándo usar Fabric IQ para compartir entidades estables entre equipos.", "Validar que el modelo está listo para IA probando preguntas prioritarias y corrigiendo la causa de las respuestas erróneas."],
-  habilidades: [],
+  habilidades: ["s6.2"],
   unidades: [
     { t: "Explain how semantic model context guides Copilot answers", c: [
-      "Nota: este módulo es de contenido reciente y la guía de estudio del examen no lista habilidades específicas de IA. Este resumen se basa en los objetivos y en los títulos de las unidades; amplía en Learn.",
+      "Nota: este módulo es de contenido reciente y la guía de estudio del examen no lista habilidades específicas de IA; aquí lo vinculamos con el diseño del esquema en estrella del modelo (nombres, descripciones y relaciones claras). Este resumen se basa en los objetivos y en los títulos de las unidades; amplía en Learn.",
       "Copilot y los data agents responden usando el significado que el semantic model les da a los datos: nombres de tablas y columnas, relaciones, medidas, descripciones y reglas de negocio. Cuanto más claro y completo sea ese contexto, más precisas son las respuestas."
     ] },
     { t: "Design a focused gold layer for AI consumption", c: [

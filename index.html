@@ -60,6 +60,10 @@ details[open].sec>summary::before{content:"▾"}
 .skill .acts{display:flex;gap:6px;margin-top:4px;font-size:13px}
 .skill .acts a,.skill .acts span{color:var(--mut);cursor:pointer;text-decoration:none}
 .skill .acts a:hover,.skill .acts span:hover{color:var(--acc)}
+ul.docs{margin:6px 0 2px;padding-left:18px;font-size:13px;line-height:1.55}
+ul.docs a{color:var(--acc);text-decoration:none}
+ul.docs a:hover{text-decoration:underline}
+ul.docs a.es{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px}
 .q{font-size:16px;margin:4px 0 12px}
 .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:10px 12px;margin:7px 0;cursor:pointer}
 .opt:hover{border-color:var(--acc)}
@@ -113,6 +117,9 @@ footer{max-width:980px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-s
 
 <script src="data/temario.js"></script>
 <script src="data/temario_es.js"></script>
+<script src="data/preguntas_d1.js"></script>
+<script src="data/preguntas_d2.js"></script>
+<script src="data/preguntas_d3.js"></script>
 <script src="data/preguntas.js"></script>
 <script src="data/teoria_lakehouse.js"></script>
 <script src="data/teoria_warehouse.js"></script>
@@ -153,12 +160,15 @@ let M = window.TEORIA || [];
       else { t="Summary"; c=["Recapitulación oficial del módulo. Si has leído las lecciones anteriores, solo necesitas repasar los objetivos:",{ul:m.objetivos}]; }
       return {t,c,url:base+u.h}; }); });
   const g=M.find(x=>x.id==="m22"); if(g) g.url="https://learn.microsoft.com/en-us/training/modules/fabric-govern-analytics-data/"; })();
-const KEY = "dp600.estudio.v1";
+const KEY = "dp600.estudio.v2"; // v2: temario del 19/10/2026 (3 dominios). v1 usaba el temario anterior (4 dominios).
 const ST = ["Pendiente","Estudiando","Dominado"];
 
 // ---------- estado ----------
 let S;
-try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ S = {}; }
+try { S = JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ S = null; }
+if (!S){ // migración desde v1: se conservan las lecciones leídas y el historial de simulacros; habilidades y respuestas cambian de id con el temario nuevo
+  S = {}; try { const old = JSON.parse(localStorage.getItem("dp600.estudio.v1")); if (old){ S.teoria = old.teoria || {}; S.exams = (old.exams || []).map(e => Object.assign({}, e, {antiguo:true})); S.migrado = new Date().toISOString(); } } catch(e){}
+}
 S.skills = S.skills || {}; S.answers = S.answers || {}; S.exams = S.exams || []; S.teoria = S.teoria || {};
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} topbar(); }
 
@@ -177,6 +187,7 @@ function h(tag, attrs, ...kids){
 }
 const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pct = (a,b) => b ? Math.round(100*a/b) : 0;
+const fecha = iso => { if (!iso) return "–"; const [y,m,d] = iso.split("-"); return d+"/"+m+"/"+y; };
 (function(){ const E=window.TEMARIO_ES; if(!E) return;
   T.dominios.forEach(d=>{ d.en=d.nombre; d.nombre=E.dom[d.id]||d.nombre;
     d.secciones.forEach(s=>{ s.en=s.nombre; s.nombre=E.sec[s.id]||s.nombre; s.habilidadesEn=s.habilidades.slice(); s.habilidades=s.habilidades.map((t,i)=>E.hab[s.id+"."+(i+1)]||t); }); }); })();
@@ -211,7 +222,8 @@ function go(t, arg){
 // ---------- Temario ----------
 function vTemario(){
   main.append(fuentesCard(false));
-  main.append(h("p",{class:"mut"},"Temario oficial (guía actualizada el "+T.actualizado+"). Marca tu avance en cada habilidad, añade notas propias y practica por sección."));
+  main.append(h("p",{class:"mut"},"Temario oficial: habilidades evaluadas desde el "+fecha(T.actualizado)+" (guía revisada el "+fecha(T.revisado)+"). Cada habilidad enlaza a su documentación oficial en Microsoft Learn. Marca tu avance, añade notas propias y practica por sección."));
+  if (S.migrado && !S.avisoMigracion) main.append(h("div",{class:"card tipbox"}, h("b",null,"Temario actualizado. "), "Microsoft reorganizó el examen en 3 dominios. Conservamos tus lecciones leídas y tu historial de simulacros; el estado de las habilidades y las respuestas empiezan de cero porque cambiaron las habilidades y el banco de preguntas. ", h("a",{onclick:()=>{S.avisoMigracion=true; save(); go("temario");},style:"color:var(--acc);cursor:pointer"},"Entendido")));
   doms.forEach(d => {
     const sk = skillList.filter(s => s.dom===d.id);
     const dom = sk.filter(s => skState(s.id)===2).length;
@@ -234,10 +246,12 @@ function vTemario(){
         const noteBtn = h("span",null, (S.skills[id] && S.skills[id].n) ? "📝 Mis notas ●" : "📝 Mis notas");
         noteBtn.onclick = () => { note.style.display = note.style.display==="none" ? "block":"none"; };
         const mods = M.filter(m => m.habilidades.includes(id));
+        const docs = (s.docs && s.docs[i]) || [];
         det.append(h("div",{class:"skill"}, btn,
           h("div",{class:"t"}, t, (s.habilidadesEn&&s.habilidadesEn[i]!==t)?h("div",{class:"mut",style:"font-size:12px"},s.habilidadesEn[i]):null,
+            docs.length ? h("ul",{class:"docs"}, docs.map(([dt,du]) => h("li",null, h("a",{href:du,target:"_blank",rel:"noopener"},"📄 "+dt), " ", h("a",{class:"es",href:esUrl(du),target:"_blank",rel:"noopener",title:"Versión en español"},"ES")))) : null,
             h("div",{class:"acts"},
-              h("a",{href:"https://learn.microsoft.com/en-us/search/?terms="+encodeURIComponent((s.habilidadesEn||s.habilidades)[i]),target:"_blank",rel:"noopener"},"📖 Buscar en Learn"), noteBtn,
+              h("a",{href:"https://learn.microsoft.com/en-us/search/?terms="+encodeURIComponent((s.habilidadesEn||s.habilidades)[i]),target:"_blank",rel:"noopener"},"🔎 Buscar más en Learn"), noteBtn,
               mods.map(m => h("span",{onclick:()=>go("teoria",m.id),title:m.titulo},"📚 "+m.id.toUpperCase()))),
             note)));
       });
@@ -278,11 +292,13 @@ function renderQ(q, opts){
       else if (!chosen && right) lab.classList.add("miss");
     });
     const ok = sel.size===q.correctas.length && q.correctas.every(c=>sel.has(c));
-    fb.append(h("div",{class:"expl"}, h("b",{class:ok?"pass":"fail"}, ok?"✔ Correcto. ":"✘ Incorrecto. "), q.explicacion));
+    fb.append(h("div",{class:"expl"}, h("b",{class:ok?"pass":"fail"}, ok?"✔ Correcto. ":"✘ Incorrecto. "), q.explicacion,
+      q.doc ? h("div",{style:"margin-top:6px;font-size:13px"}, "Documentación oficial: ", h("a",{href:q.doc,target:"_blank",rel:"noopener",style:"color:var(--acc)"},docTitle(q.doc)+" ↗"), " · ", h("a",{href:esUrl(q.doc),target:"_blank",rel:"noopener",style:"color:var(--acc)"},"ES ↗")) : null));
     return ok;
   }
   return {el:box, sel:()=>[...sel], reveal, order};
 }
+function docTitle(u){ const base = u.split("#")[0].split("?")[0]; for (const s of secs) for (const l of (s.docs||[])) for (const [t,du] of l) if (du.split("#")[0].split("?")[0]===base) return t; return u.replace(/^https:\/\/learn\.microsoft\.com\/[a-z-]+\//,"").replace(/[?#].*$/,""); }
 function isOk(q, sel){ return sel.length===q.correctas.length && q.correctas.every(c=>sel.includes(c)); }
 function record(q, ok){
   const a = S.answers[q.id] || {ok:0,total:0,last:null};
@@ -293,16 +309,18 @@ function record(q, ok){
 // ---------- Fuentes ----------
 const FUENTES = [
   ["Examen y guía oficial", [
-    ["Página del examen DP-600", "https://learn.microsoft.com/en-us/credentials/certifications/exams/dp-600"],
-    ["Certificación Fabric Analytics Engineer Associate", "https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/"],
+    ["Certificación Fabric Analytics Engineer Associate (incluye la página del examen DP-600)", "https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/"],
     ["Guía de estudio oficial (habilidades evaluadas)", "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600"],
     ["Evaluación de práctica nueva (AI Skills Navigator)", "http://aka.ms/DP600-PA"],
     ["Evaluación de práctica anterior (Learn, ya no se actualiza)", "https://aka.ms/DP600-LearnPA"],
-    ["Exam Sandbox: demo de la interfaz del examen", "https://go.microsoft.com/fwlink/?linkid=2226877"],
+    ["Exam sandbox: demo de la interfaz del examen", "https://aka.ms/examdemo"],
+    ["Puntuación del examen e informes de resultados (700/1000 para aprobar)", "https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports"],
+    ["Renovación de la certificación (gratuita, anual)", "https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification"],
+    ["Solicitar adaptaciones (tiempo extra, dispositivos de apoyo)", "https://learn.microsoft.com/en-us/credentials/certifications/request-accommodations"],
     ["Videos de preparación del examen", "https://aka.ms/DP600-ExamPrep"]
   ]],
   ["Course Syllabus oficial · DP-600T00-A (base de la Teoría)", [
-    ["Curso DP-600T00: Implementar soluciones de analítica con Microsoft Fabric", "https://learn.microsoft.com/en-us/training/courses/dp-600t00/"],
+    ["Curso DP-600T00: Implementar soluciones de analítica con Microsoft Fabric", "https://learn.microsoft.com/en-us/training/courses/dp-600t00"],
     ["Ruta 1 · Explora los almacenes de datos analíticos en Microsoft Fabric", "https://learn.microsoft.com/en-us/training/paths/explore-analytics-data-stores/"],
     ["Ruta 2 · Diseña y transforma datos analíticos en Microsoft Fabric", "https://learn.microsoft.com/en-us/training/paths/design-transform-analytics-data/"],
     ["Ruta 3 · Diseña y gestiona modelos semánticos en Microsoft Fabric", "https://learn.microsoft.com/en-us/training/paths/design-manage-semantic-models-fabric/"],
@@ -313,7 +331,6 @@ const FUENTES = [
     ["Primeros pasos con Microsoft Fabric (base recomendada)", "https://learn.microsoft.com/en-us/training/paths/get-started-fabric/"],
     ["Implementar un lakehouse con Microsoft Fabric", "https://learn.microsoft.com/en-us/training/paths/implement-lakehouse-microsoft-fabric/"],
     ["Implementar un data warehouse con Microsoft Fabric", "https://learn.microsoft.com/en-us/training/paths/work-with-data-warehouses-using-microsoft-fabric/"],
-    ["Trabajar con modelos semánticos en Microsoft Fabric", "https://learn.microsoft.com/en-us/training/paths/work-semantic-models-microsoft-fabric/"],
     ["Gestionar un entorno de Microsoft Fabric", "https://learn.microsoft.com/en-us/training/paths/manage-microsoft-fabric-environment/"],
     ["Proteger y gobernar los datos analíticos en Microsoft Fabric", "https://learn.microsoft.com/en-us/training/paths/secure-govern-analytics-data/"]
   ]],
@@ -321,7 +338,21 @@ const FUENTES = [
     ["Documentación de Microsoft Fabric", "https://learn.microsoft.com/en-us/fabric/"],
     ["Administración y gobierno de Fabric", "https://learn.microsoft.com/en-us/fabric/admin/"],
     ["Documentación de Power BI", "https://learn.microsoft.com/en-us/power-bi/"],
-    ["Referencia DAX", "https://learn.microsoft.com/en-us/dax/"]
+    ["Referencia DAX", "https://learn.microsoft.com/en-us/dax/"],
+    ["Referencia de Kusto Query Language (KQL)", "https://learn.microsoft.com/en-us/kusto/query/?view=microsoft-fabric"],
+    ["Referencia de Transact-SQL para Fabric", "https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=fabric"],
+    ["Documentación de Power Query", "https://learn.microsoft.com/en-us/power-query/"],
+    ["What is a lakehouse? (citado en la guía de estudio)", "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview"],
+    ["What is data warehousing? (citado en la guía de estudio)", "https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing"],
+    ["Data warehousing and analytics, Azure Architecture Center (citado en la guía de estudio)", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/data-warehouse"]
+  ]],
+  ["Comunidad y vídeos (de la guía de estudio)", [
+    ["Microsoft Q&A", "https://learn.microsoft.com/en-us/answers/"],
+    ["Analytics on Azure, Microsoft Tech Community", "https://techcommunity.microsoft.com/t5/analytics-on-azure/bd-p/AnalyticsonAzureDiscussion"],
+    ["Microsoft Fabric Blog", "https://www.microsoft.com/microsoft-fabric/blog/"],
+    ["Microsoft Learn, Microsoft Tech Community", "https://techcommunity.microsoft.com/t5/microsoft-learn/ct-p/MicrosoftLearn"],
+    ["Data Exposed (vídeos)", "https://learn.microsoft.com/en-us/shows/data-exposed/"],
+    ["Otros programas de Microsoft Learn", "https://learn.microsoft.com/en-us/shows/browse"]
   ]]
 ];
 function fuentesCard(abierto){
@@ -329,7 +360,7 @@ function fuentesCard(abierto){
   d.append(h("summary",{style:"cursor:pointer;font-weight:700;font-size:16px"},"📚 Fuentes oficiales (consúltalas antes de empezar)"));
   d.append(h("p",{class:"mut"},"Todo el contenido de esta app se basa en estas fuentes. Si algo cambia, la referencia válida es siempre la de Microsoft."));
   FUENTES.forEach(([t,l])=>{ d.append(h("div",{class:"ruta"},t), h("ul",null,l.map(([n,u])=>h("li",null,h("a",{href:u,target:"_blank",rel:"noopener",style:"color:var(--acc)"},n))))); });
-  d.append(h("p",{class:"mut"},"Guía de estudio consultada: actualizada el "+T.actualizado+". El enlace de cada módulo concreto aparece dentro de su lección."));
+  d.append(h("p",{class:"mut"},"Habilidades evaluadas desde el "+fecha(T.actualizado)+"; guía revisada el "+fecha(T.revisado)+". La documentación de cada habilidad está en la pestaña Temario y, completa, en Recursos."));
   return d;
 }
 
@@ -428,13 +459,13 @@ function runPractice(area, queue){
 let timer = null;
 function vSimulacro(){
   const area = h("div");
-  const N = Math.min(30, Q.length), MIN = 45;
+  const N = Math.min(50, Q.length), MIN = 100;
   main.append(h("div",{class:"card"}, h("h2",null,"Simulacro de examen"),
-    h("p",{class:"mut"},N+" preguntas, "+MIN+" minutos, distribuidas según el peso de cada dominio. Sin explicaciones hasta el final. Referencia de aprobado: 70%."),
+    h("p",{class:"mut"},N+" preguntas, "+MIN+" minutos (la duración del examen real), distribuidas según el peso de cada dominio: "+doms.map(d=>d.id.toUpperCase()+" "+d.peso).join(" · ")+". Sin explicaciones hasta el final. Microsoft exige 700/1000 para aprobar; aquí usamos 70% como referencia."),
     h("button",{class:"b",onclick:()=>startExam(area,N,MIN)},"Iniciar simulacro")), area);
 }
 function pickExam(N){
-  const w = {d1:.125,d2:.425,d3:.225,d4:.225};
+  const tot = doms.reduce((a,d)=>a+(d.pesoMedio||1),0), w = {}; doms.forEach(d=>w[d.id]=(d.pesoMedio||1)/tot);
   let picked = [];
   doms.forEach(d => { const n = Math.round(N*w[d.id]); picked.push(...shuffle(Q.filter(q=>q.dominio===d.id)).slice(0,n)); });
   if (picked.length > N) picked = shuffle(picked).slice(0,N);
@@ -494,7 +525,7 @@ function vProgreso(){
   const weak = secs.map(s=>({s,a:accuracy(q=>q.seccion===s.id)})).filter(x=>x.a.tot).sort((x,y)=>pct(x.a.ok,x.a.tot)-pct(y.a.ok,y.a.tot)).slice(0,3);
   main.append(h("div",{class:"card"}, h("h2",null,"Secciones a reforzar"), weak.length ? h("ul",null,weak.map(x=>h("li",null,x.s.nombre+" — "+pct(x.a.ok,x.a.tot)+"% ("+x.a.ok+"/"+x.a.tot+")"))) : h("p",{class:"mut"},"Responde preguntas para ver aquí tus puntos débiles.")));
   main.append(h("div",{class:"card"}, h("h2",null,"Historial de simulacros"), S.exams.length ?
-    h("table",null, h("tr",null,h("th",null,"Fecha"),h("th",null,"Aciertos"),h("th",null,"Nota")), S.exams.slice().reverse().map(e=>h("tr",null,h("td",null,new Date(e.fecha).toLocaleString()),h("td",null,e.ok+"/"+e.total),h("td",{class:pct(e.ok,e.total)>=70?"pass":"fail"},pct(e.ok,e.total)+"%")))) :
+    h("table",null, h("tr",null,h("th",null,"Fecha"),h("th",null,"Aciertos"),h("th",null,"Nota")), S.exams.slice().reverse().map(e=>h("tr",null,h("td",null,new Date(e.fecha).toLocaleString()+(e.antiguo?" (temario anterior)":"")),h("td",null,e.ok+"/"+e.total),h("td",{class:pct(e.ok,e.total)>=70?"pass":"fail"},pct(e.ok,e.total)+"%")))) :
     h("p",{class:"mut"},"Aún no has hecho ningún simulacro.")));
   const imp = h("input",{type:"file",accept:"application/json",style:"display:none"});
   imp.onchange = () => { const f = imp.files[0]; if (!f) return; f.text().then(t=>{ try { const d = JSON.parse(t); if (!d.skills||!d.answers) throw 0; S = d; S.exams = S.exams||[]; S.teoria = S.teoria||{}; save(); go("progreso"); } catch(e){ alert("Archivo no válido."); } }); };
@@ -596,6 +627,14 @@ function vSite(){
 
 function vRecursos(){
   main.append(fuentesCard(true));
+  const all = new Set(); secs.forEach(s=>(s.docs||[]).forEach(l=>l.forEach(([,u])=>all.add(u))));
+  const dc = h("div",{class:"card"}, h("h2",null,"Documentación oficial por habilidad"),
+    h("p",{class:"mut"},all.size+" páginas de Microsoft Learn, agrupadas según la guía de estudio. Todas se verificaron el "+fecha(T.revisado)+". Cada enlace tiene su versión en español (ES)."));
+  doms.forEach(d=>{ dc.append(h("div",{class:"ruta"},d.nombre+" ("+d.peso+")"));
+    d.secciones.forEach(s=>{ const det = h("details",{class:"sec"}); det.append(h("summary",null,s.nombre, h("span",{class:"tag"},(s.docs||[]).reduce((a,l)=>a+l.length,0)+" enlaces")));
+      s.habilidades.forEach((t,i)=>{ const l=(s.docs&&s.docs[i])||[]; det.append(h("div",{style:"margin:8px 0"}, h("b",null,s.id.slice(1)+"."+(i+1)+" "+t), h("ul",{class:"docs"}, l.map(([dt,du])=>h("li",null,h("a",{href:du,target:"_blank",rel:"noopener"},"📄 "+dt)," ",h("a",{class:"es",href:esUrl(du),target:"_blank",rel:"noopener"},"ES")))))); });
+      dc.append(det); }); });
+  main.append(dc);
   main.append(h("div",{class:"card"}, h("p",{class:"mut"},"Microsoft indica que la Practice Assessment nueva está en AI Skills Navigator y que la versión anterior de Microsoft Learn ya no se actualiza.")));
 }
 

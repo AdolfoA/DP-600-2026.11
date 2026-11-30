@@ -7,7 +7,7 @@ window.TEORIA.push(
   id: "m14", ruta: "Work with semantic models in Microsoft Fabric", titulo: "Create DAX calculations in semantic models",
   url: "https://learn.microsoft.com/en-us/training/modules/dax-power-bi-create-calculations/",
   objetivos: ["Crear tablas calculadas.", "Crear columnas calculadas.", "Crear medidas con DAX."],
-  habilidades: ["s8.5"],
+  habilidades: ["s6.4", "s5.4"],
   unidades: [
     { t: "Create calculated tables", c: [
       "Una tabla calculada se define con una expresión DAX que devuelve una tabla. Se evalúa durante la actualización del modelo y se almacena en él, así que ocupa memoria.",
@@ -58,9 +58,9 @@ window.TEORIA.push(
 
 {
   id: "m15", ruta: "Work with semantic models in Microsoft Fabric", titulo: "Design semantic models for scale in Microsoft Fabric",
-  url: "https://learn.microsoft.com/en-gb/training/modules/design-semantic-models-scale/",
+  url: "https://learn.microsoft.com/en-us/training/modules/design-semantic-models-scale/",
   objetivos: ["Elegir un modo de almacenamiento según frescura, rendimiento y ubicación del origen.", "Diseñar relaciones en esquema en estrella para claridad y rendimiento.", "Diseñar cálculos que sigan siendo eficientes y mantenibles al crecer el volumen y el equipo.", "Configurar ajustes del modelo para consumo a gran escala."],
-  habilidades: ["s8.1", "s8.3", "s8.4", "s8.5", "s8.6", "s8.7", "s8.8", "s9.4"],
+  habilidades: ["s6.1", "s6.2", "s6.3", "s6.5", "s6.6", "s6.7", "s7.3", "s7.4"],
   unidades: [
     { t: "Choose a storage mode", c: [
       "El modo de almacenamiento define dónde residen los datos y cómo se consultan. Es una de las decisiones más importantes del diseño.",
@@ -117,9 +117,9 @@ window.TEORIA.push(
 
 {
   id: "m16", ruta: "Work with semantic models in Microsoft Fabric", titulo: "Optimize semantic model performance",
-  url: "https://learn.microsoft.com/en-gb/training/modules/optimize-semantic-model-performance/",
+  url: "https://learn.microsoft.com/en-us/training/modules/optimize-semantic-model-performance/",
   objetivos: ["Usar Performance Analyzer para identificar cuellos de botella.", "Optimizar cálculos DAX.", "Reducir la cardinalidad para mejorar la eficiencia del modelo.", "Implementar agregaciones para acelerar consultas sobre grandes volúmenes.", "Aplicar un enfoque sistemático para resolver problemas de rendimiento."],
-  habilidades: ["s9.1", "s9.2", "s9.3", "s8.8"],
+  habilidades: ["s7.1", "s7.2", "s7.3", "s7.5"],
   unidades: [
     { t: "Use Performance analyzer to diagnose issues", c: [
       "Performance Analyzer, en Power BI Desktop, registra el tiempo que tarda cada elemento de la página y lo desglosa en tres partes.",
@@ -178,9 +178,9 @@ window.TEORIA.push(
 
 {
   id: "m17", ruta: "Work with semantic models in Microsoft Fabric", titulo: "Enforce semantic model security",
-  url: "https://learn.microsoft.com/en-gb/training/modules/enforce-semantic-model-security/",
+  url: "https://learn.microsoft.com/en-us/training/modules/enforce-semantic-model-security/",
   objetivos: ["Implementar seguridad a nivel de fila con expresiones de filtro DAX y patrones dinámicos.", "Aplicar seguridad a nivel de objeto para ocultar tablas y columnas.", "Validar roles de seguridad y gestionar su membresía."],
-  habilidades: ["s8.9", "s8.10"],
+  habilidades: ["s1.3"],
   unidades: [
     { t: "Implement row-level security", c: [
       "La RLS limita qué filas ve cada usuario en un semantic model. Se definen roles con expresiones de filtro DAX sobre una o varias tablas.",
@@ -216,9 +216,9 @@ window.TEORIA.push(
 
 {
   id: "m18", ruta: "Work with semantic models in Microsoft Fabric", titulo: "Manage the semantic model development lifecycle",
-  url: "https://learn.microsoft.com/en-gb/training/modules/manage-semantic-model-lifecycle/",
+  url: "https://learn.microsoft.com/en-us/training/modules/manage-semantic-model-lifecycle/",
   objetivos: ["Crear activos reutilizables de Power BI.", "Gestionar el contenido de Power BI con control de versiones.", "Gestionar semantic models con el endpoint XMLA.", "Desplegar contenido por etapas.", "Mantener y monitorizar semantic models."],
-  habilidades: ["s3.1", "s3.2", "s3.3", "s3.5", "s3.6"],
+  habilidades: ["s2.1", "s2.2", "s2.3", "s2.5", "s2.6"],
   unidades: [
     { t: "Create reusable Power BI assets", c: [
       "Los activos reutilizables dan coherencia y ahorran trabajo en un entorno con muchos autores.",

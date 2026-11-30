@@ -2,44 +2,61 @@
 
 App web estática para preparar el examen **DP-600: Implementing Analytics Solutions Using Microsoft Fabric** (Microsoft Certified: Fabric Analytics Engineer Associate).
 
-El temario sigue la [guía de estudio oficial de Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600) (actualizada el 2026-10-30): 4 dominios, 11 secciones y 57 habilidades evaluadas.
+El temario sigue la [guía de estudio oficial de Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600), en su versión **Skills measured as of October 19, 2026** (página revisada el 29/11/2026): **3 dominios, 7 secciones y 41 habilidades**.
+
+| Dominio | Peso | Secciones |
+|---|---|---|
+| Maintain a data analytics solution | 25–30% | Implement security and governance · Maintain the analytics development lifecycle |
+| Prepare data | 45–50% | Get data · Transform data · Query and analyze data |
+| Implement and manage semantic models | 25–30% | Design and build semantic models · Optimize enterprise-scale semantic models |
 
 ## Qué incluye
 
-- **Teoría**: 26 módulos / 103 lecciones que replican la estructura de las rutas oficiales de Microsoft Learn (Lakehouse, Data Warehouse, Modelos semánticos, Gestión del entorno y Gobierno), con objetivos, resumen propio en español, ejemplos de código, claves de examen y enlace al módulo original. Incluye 3 módulos de *complementos* para las habilidades de la guía que Learn no desarrolla en un módulo. Cada lección se marca como leída.
-- **Temario**: dominios con su peso, notas de estudio por sección, estado por habilidad (Pendiente / Estudiando / Dominado), notas personales y enlace de búsqueda en Microsoft Learn.
-- **Práctica**: preguntas por dominio o sección, con explicación inmediata; modos "solo no respondidas" y "solo falladas".
-- **Simulacro**: 30 preguntas en 45 minutos, repartidas según el peso de cada dominio, con revisión al final.
+- **Temario**: dominios con su peso, notas de estudio por sección, estado por habilidad (Pendiente / Estudiando / Dominado), notas personales y, en cada habilidad, **los enlaces a la documentación oficial de Microsoft Learn que la cubre** (198 enlaces a 186 páginas distintas, cada uno con su versión en español).
+- **Teoría**: 37 módulos. Los 33 de Microsoft Learn (Course Syllabus oficial DP-600T00-A y rutas de apoyo) replican la estructura de Microsoft Learn (objetivos, unidades, enlaces a cada unidad) con resumen propio en español. Además, 4 módulos de *complementos* (MX1–MX4) desarrollan lo que el syllabus no cubre a fondo: seguridad y gobierno, obtener datos y OneLake integration, consultas con Visual query editor/SQL/KQL/DAX, y Direct Lake (on OneLake vs. on SQL, framing, fallback).
+- **Práctica**: 156 preguntas repartidas según el peso de cada dominio, con explicación y enlace a la documentación oficial que la respalda. Modos "solo no respondidas" y "solo falladas".
+- **Simulacro**: 50 preguntas en 100 minutos (la duración del examen real), con el reparto de los pesos oficiales y revisión al final.
 - **Progreso**: avance y precisión por dominio, secciones a reforzar, historial de simulacros, exportar/importar.
-- **Recursos**: enlaces al material oficial.
+- **Recursos**: todos los enlaces de la guía de estudio (práctica oficial, sandbox, puntuación, renovación, comunidad, vídeos) y el índice completo de documentación por habilidad.
 
 ## Uso
 
 Abre `index.html` en el navegador (funciona sin servidor) o publícalo con GitHub Pages.
-El progreso se guarda en `localStorage`; usa Exportar/Importar en la pestaña Progreso para moverlo de equipo.
+El progreso se guarda en `localStorage` (clave `dp600.estudio.v2`). Usa Exportar/Importar en la pestaña Progreso para moverlo de equipo.
+Al abrir la app con progreso del temario anterior (`v1`), se conservan las lecciones leídas y el historial de simulacros. El estado de las habilidades y las respuestas empiezan de cero porque cambiaron las habilidades y el banco de preguntas.
 
 ## Estructura
 
 ```
-index.html          # la app (HTML + CSS + JS, sin dependencias)
-data/temario.js     # dominios, secciones, notas y habilidades
-data/preguntas.js   # banco de preguntas
-data/teoria_*.js    # teoría por ruta y módulo (lakehouse, warehouse, semantico, gestion, complementos)
+index.html              # la app (HTML + CSS + JS, sin dependencias)
+data/temario.js         # dominios, secciones, notas, habilidades y documentación oficial por habilidad
+data/temario_es.js      # traducción al español de dominios, secciones y habilidades
+data/preguntas_d1.js    # banco de preguntas del dominio 1
+data/preguntas_d2.js    # banco de preguntas del dominio 2
+data/preguntas_d3.js    # banco de preguntas del dominio 3
+data/preguntas.js       # ensambla el banco (id estables por sección: s4-07…)
+data/teoria_*.js        # teoría por ruta y módulo (lakehouse, warehouse, semantico, gestion, syllabus, complementos)
+data/unidades.js        # unidades oficiales de cada módulo de Learn
+data/traducciones.js    # títulos de módulos y unidades en español
 ```
 
 ## Añadir contenido
 
-- Preguntas: añade una fila a `data/preguntas.js` con `[dominio, sección, pregunta, [opciones], [índices correctos], explicación]`. Dos o más índices correctos la convierten en pregunta de selección múltiple.
-- Temario: si Microsoft actualiza la guía, edita `data/temario.js` y cambia el campo `actualizado`.
+- **Preguntas**: añade una fila al final de la sección correspondiente en `data/preguntas_dN.js` con `[sección, pregunta, [opciones], [índices correctos], explicación, documentación]`. La documentación es una ruta de `learn.microsoft.com/en-us/` (por ejemplo `fabric/governance/impact-analysis`) o una URL completa. Con dos o más índices correctos, la pregunta pasa a ser de selección múltiple. Añádelas al final de su sección para no cambiar los id de las existentes.
+- **Temario**: si Microsoft actualiza la guía, edita `data/temario.js` (habilidades y `docs`), `data/temario_es.js` y los campos `actualizado` (fecha del temario) y `revisado` (fecha de la última revisión).
+- **Teoría**: cada módulo declara en `habilidades` los id de las habilidades que cubre (`s1.1` … `s7.5`).
 
-## Nota sobre el contenido de teoría
+## Verificación de enlaces
 
-Las lecciones son resúmenes propios (no copia del texto de Microsoft) basados en los objetivos y unidades de cada módulo de Learn. Para el texto completo, los laboratorios y las evaluaciones, usa el enlace «Abrir en Microsoft Learn» de cada módulo.
+Todos los enlaces a learn.microsoft.com del temario, las preguntas, la teoría (incluidas las 255 unidades de los módulos) y los recursos se comprobaron el 29/11/2026: 505 URL respondieron 200 y existen los anclajes (#) usados. Los enlaces aka.ms y de comunidad se copiaron tal cual de la guía de estudio oficial.
+
+## Nota sobre el contenido
+
+Las lecciones son resúmenes propios (no copia del texto de Microsoft), contrastados con la documentación oficial. Para el texto completo, los laboratorios y las evaluaciones, usa los enlaces a Microsoft Learn de cada módulo y habilidad.
 
 ## Aviso
 
-Las preguntas están redactadas para práctica y no son preguntas reales del examen. Contrasta siempre con la guía oficial vigente.
-
+Las preguntas están redactadas para practicar y no son preguntas reales del examen. Contrasta siempre con la guía oficial vigente.
 
 ## Estructura de la Teoría (Course Syllabus DP-600T00-A)
 
@@ -51,7 +68,7 @@ La Teoría sigue el árbol de "Prepare for the exam" de la página de certificac
 4. Prepare AI-ready analytics data in Microsoft Fabric
 5. Secure and govern analytics data in Microsoft Fabric
 
-Al final hay un grupo "Material de apoyo" con módulos de rutas anteriores que cubren habilidades de la guía de estudio no desarrolladas en el syllabus. Los textos son resúmenes propios en español; el contenido completo está en los enlaces de Microsoft Learn. Los módulos de IA (Fabric IQ) son recientes y no figuran en las habilidades de la guía.
+Al final, el grupo "Material de apoyo" reúne los módulos de rutas anteriores y los complementos MX1–MX4. Los módulos M12, M20 y M23 cubren temas del temario anterior (capacidad, monitorización, administración del tenant) y quedan como lectura de contexto. Los módulos de IA (Fabric IQ) son recientes y no figuran en las habilidades de la guía.
 
 ## Pestaña Site
 

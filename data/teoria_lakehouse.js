@@ -8,7 +8,7 @@ window.TEORIA.push(
   id: "m01", ruta: "Implement a Lakehouse with Microsoft Fabric", titulo: "Introduction to end-to-end analytics using Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/introduction-end-analytics-use-microsoft-fabric/",
   objetivos: ["Identificar las capacidades de Microsoft Fabric.", "Implementar Fabric para cubrir las necesidades de analítica de una empresa.", "Describir cómo Fabric da soporte a la IA mediante Copilot, data agents y Fabric IQ."],
-  habilidades: ["s1.1", "s2.5"],
+  habilidades: ["s3.4", "s3.2"],
   unidades: [
     { t: "Explore end-to-end analytics with Microsoft Fabric", c: [
       "Microsoft Fabric es una plataforma de analítica SaaS que unifica en un solo producto la ingesta, el almacenamiento, la transformación, el modelado, la ciencia de datos, el análisis en tiempo real y la visualización. Todo funciona sobre una capa de almacenamiento común llamada OneLake.",
@@ -50,7 +50,7 @@ window.TEORIA.push(
   id: "m02", ruta: "Implement a Lakehouse with Microsoft Fabric", titulo: "Get started with lakehouses in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/get-started-lakehouses/",
   objetivos: ["Describir las características principales de los lakehouses en Fabric.", "Crear un lakehouse.", "Ingerir y transformar datos en un lakehouse.", "Consultar y analizar datos del lakehouse con SQL y Spark."],
-  habilidades: ["s4.1", "s4.2", "s4.3", "s11.1"],
+  habilidades: ["s3.3", "s3.4", "s4.1", "s5.2"],
   unidades: [
     { t: "Describe lakehouse features and capabilities", c: [
       "Un lakehouse combina la flexibilidad de un data lake (cualquier formato, bajo coste) con las capacidades analíticas de un data warehouse (esquema, tablas, SQL). Se apoya en OneLake y en el formato Delta.",
@@ -92,7 +92,7 @@ window.TEORIA.push(
   id: "m03", ruta: "Implement a Lakehouse with Microsoft Fabric", titulo: "Use Apache Spark in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/use-apache-spark-work-files-lakehouse/",
   objetivos: ["Configurar Spark en un workspace de Fabric.", "Identificar escenarios adecuados para notebooks y para Spark job definitions.", "Usar DataFrames de Spark para analizar y transformar datos.", "Usar Spark SQL para consultar tablas y vistas.", "Visualizar datos en un notebook de Spark."],
-  habilidades: ["s4.1", "s6.7", "s6.8", "s6.9", "s10.3", "s7.1"],
+  habilidades: ["s3.3", "s4.2", "s4.5", "s4.6", "s4.7", "s4.8", "s4.9"],
   unidades: [
     { t: "Prepare to use Apache Spark", c: [
       "Spark es el motor de procesamiento distribuido de Fabric para grandes volúmenes de datos. La configuración se hace en los ajustes del workspace (Data Engineering/Science).",
@@ -147,7 +147,7 @@ window.TEORIA.push(
   id: "m04", ruta: "Implement a Lakehouse with Microsoft Fabric", titulo: "Work with Delta Lake tables in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/work-delta-lake-tables-fabric/",
   objetivos: ["Entender Delta Lake y las tablas Delta en Fabric.", "Crear y gestionar tablas Delta con Spark.", "Optimizar tablas Delta.", "Usar Spark para consultar y transformar datos en tablas Delta.", "Usar tablas Delta con Spark Structured Streaming."],
-  habilidades: ["s7.3", "s7.2", "s4.3", "s6.6"],
+  habilidades: ["s3.3", "s4.2", "s7.1"],
   unidades: [
     { t: "Understand Delta Lake", c: [
       "Delta Lake es una capa de almacenamiento de código abierto que añade a los archivos Parquet un registro de transacciones (la carpeta _delta_log). Todas las tablas de un lakehouse de Fabric son Delta.",
@@ -196,7 +196,7 @@ window.TEORIA.push(
   id: "m05", ruta: "Implement a Lakehouse with Microsoft Fabric", titulo: "Ingest Data with Dataflows Gen2 in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/use-dataflow-gen-2-fabric/",
   objetivos: ["Describir las capacidades de los Dataflows en Fabric.", "Crear soluciones Dataflow para ingerir y transformar datos.", "Incluir un Dataflow en un pipeline."],
-  habilidades: ["s4.1", "s5.2", "s5.5", "s7.1"],
+  habilidades: ["s3.1", "s3.3", "s4.7", "s4.8", "s4.9"],
   unidades: [
     { t: "Understand Dataflows Gen2 in Microsoft Fabric", c: [
       "Dataflow Gen2 es la herramienta de ingesta y transformación visual de Data Factory en Fabric. Usa Power Query Online, la misma tecnología que Power BI, y ofrece un gran catálogo de conectores.",
@@ -235,7 +235,7 @@ window.TEORIA.push(
   id: "m06", ruta: "Implement a Lakehouse with Microsoft Fabric", titulo: "Orchestrate processes and data movement with Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/use-data-factory-pipelines-fabric/",
   objetivos: ["Describir las capacidades de los pipelines en Fabric.", "Usar la actividad Copy Data en un pipeline.", "Crear pipelines a partir de plantillas predefinidas y personalizadas.", "Ejecutar y monitorizar pipelines."],
-  habilidades: ["s5.1", "s5.2", "s5.3", "s5.4", "s5.5", "s4.1"],
+  habilidades: ["s3.1", "s3.3"],
   unidades: [
     { t: "Understand pipelines", c: [
       "Un pipeline de Fabric (Data Factory) es un flujo de trabajo compuesto por actividades que se ejecutan en un orden definido. Sirve para orquestar la ingesta y la transformación de datos.",
@@ -282,7 +282,7 @@ window.TEORIA.push(
   id: "m07", ruta: "Implement a Lakehouse with Microsoft Fabric", titulo: "Organize a Fabric lakehouse using medallion architecture design",
   url: "https://learn.microsoft.com/en-us/training/modules/describe-medallion-architecture/",
   objetivos: ["Describir el patrón de arquitectura medallion y por qué se usa.", "Identificar las decisiones clave al planificarlo en Fabric.", "Describir cómo se sirven los datos de la capa gold para consulta e informes.", "Describir buenas prácticas de seguridad y gobierno de las capas medallion."],
-  habilidades: ["s4.5", "s6.1", "s6.2", "s2.1"],
+  habilidades: ["s4.3", "s3.4", "s1.1"],
   unidades: [
     { t: "Describe medallion architecture", c: [
       "La arquitectura medallion organiza los datos del lakehouse en capas con calidad creciente. Cada capa refina la anterior.",

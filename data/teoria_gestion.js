@@ -6,7 +6,7 @@ window.TEORIA.push(
   id: "m19", ruta: "Manage a Microsoft Fabric environment", titulo: "Implement continuous integration and continuous delivery (CI/CD) in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/implement-cicd-in-fabric/",
   objetivos: ["Definir CI/CD y describir cómo se implementa en Fabric.", "Implementar control de versiones e integración con Git.", "Usar deployment pipelines para automatizar el despliegue.", "Automatizar CI/CD con las API de Fabric."],
-  habilidades: ["s3.1", "s3.3", "s3.4"],
+  habilidades: ["s2.1", "s2.3", "s2.4"],
   unidades: [
     { t: "Understand Continuous Integration and Continuous Delivery (CI/CD)", c: [
       "CI/CD es el conjunto de prácticas que automatiza la integración de cambios en un repositorio compartido (integración continua) y su entrega a los entornos (entrega continua). En analítica se aplica a items como modelos, informes, notebooks y pipelines.",
@@ -53,9 +53,10 @@ window.TEORIA.push(
   id: "m20", ruta: "Manage a Microsoft Fabric environment", titulo: "Monitor activities in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/monitor-fabric-items/",
   objetivos: ["Identificar las actividades de Fabric que deben monitorizarse y establecer una línea base.", "Usar el monitoring hub para ver el estado, investigar fallos y revisar el historial.", "Describir cómo Activator automatiza respuestas a eventos de trabajos mediante Real-Time hub."],
-  habilidades: ["s2.5", "s7.1"],
+  habilidades: [],
   unidades: [
     { t: "Understand monitoring", c: [
+      "Nota: este módulo cubría habilidades del temario anterior (capacidad, monitorización, administración del tenant) que ya no aparecen en la guía vigente del 19/10/2026. Se conserva como lectura de contexto; no le dediques tiempo de estudio prioritario.",
       "Monitorizar es obtener visibilidad de la salud de los procesos de datos. Conviene decidir qué actividades vigilar (actualizaciones, pipelines, notebooks, trabajos de Spark) y establecer una línea base de comportamiento normal para detectar desviaciones."
     ] },
     { t: "Use the Microsoft Fabric monitoring hub", c: [
@@ -82,7 +83,7 @@ window.TEORIA.push(
   id: "m21", ruta: "Manage a Microsoft Fabric environment", titulo: "Secure data access in Microsoft Fabric",
   url: "https://learn.microsoft.com/en-us/training/modules/secure-data-access-in-fabric/",
   objetivos: ["Describir el modelo de seguridad de Fabric y sus capas de control de acceso.", "Configurar roles de workspace y permisos de item.", "Aplicar permisos granulares con T-SQL y roles de seguridad de OneLake."],
-  habilidades: ["s2.1", "s2.2"],
+  habilidades: ["s1.1", "s1.2", "s1.3"],
   unidades: [
     { t: "Understand the Fabric security model", c: [
       "La seguridad de Fabric funciona por capas: cada capa añade restricciones y un usuario necesita pasar por todas.",
@@ -120,9 +121,9 @@ window.TEORIA.push(
 
 {
   id: "m22", ruta: "Secure and govern analytics data in Microsoft Fabric", titulo: "Govern analytics data in Microsoft Fabric",
-  url: "https://learn.microsoft.com/en-us/training/paths/secure-govern-analytics-data/",
+  url: "https://learn.microsoft.com/en-us/training/modules/fabric-govern-analytics-data/",
   objetivos: ["Aplicar etiquetas de sensibilidad para clasificar y proteger items de Fabric.", "Usar endorsement, etiquetas y documentación para señalar confianza y facilitar el descubrimiento.", "Monitorizar el estado de gobierno desde la sección Govern del OneLake catalog.", "Entender cómo la sección Secure centraliza la gestión de accesos."],
-  habilidades: ["s2.3"],
+  habilidades: ["s1.4", "s1.5", "s2.4", "s3.2"],
   unidades: [
     { t: "Classify and protect data in Microsoft Fabric", c: [
       "Las etiquetas de sensibilidad (sensitivity labels) provienen de Microsoft Purview Information Protection. Clasifican el contenido (por ejemplo, Público, Confidencial) y pueden aplicar protección.",
@@ -156,11 +157,12 @@ window.TEORIA.push(
 
 {
   id: "m23", ruta: "Manage a Microsoft Fabric environment", titulo: "Administración del entorno de Fabric (complemento)",
-  url: "https://learn.microsoft.com/en-us/search/?terms=Fabric%20admin%20portal%20tenant%20settings%20capacity",
+  url: "https://learn.microsoft.com/en-us/fabric/admin/admin-overview",
   objetivos: ["Describir la jerarquía de administración de Fabric e identificar el rol de administrador adecuado para cada tarea.", "Configurar tenant settings, dominios y delegar derechos de administración.", "Gestionar licencias y controlar cómo los usuarios acceden y comparten contenido.", "Monitorizar el uso de la plataforma, gestionar la salud de la capacidad y aplicar controles de gobierno."],
-  habilidades: ["s1.1", "s1.2", "s2.4", "s2.5"],
+  habilidades: [],
   unidades: [
     { t: "Understand the Fabric admin model", c: [
+      "Nota: este módulo cubría habilidades del temario anterior (capacidad, monitorización, administración del tenant) que ya no aparecen en la guía vigente del 19/10/2026. Se conserva como lectura de contexto; no le dediques tiempo de estudio prioritario.",
       "La administración se reparte en distintos niveles para delegar responsabilidades.",
       { ul: [
         "Administrador de Fabric: gestiona la configuración global del tenant.",
