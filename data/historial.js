@@ -1,6 +1,20 @@
 // Generado por tools/gen_historial.sh
 window.HISTORIAL = [
  {
+  "sha": "ee9ce6684f5e381bf9b4c91c600fdf49dfb3eaa1",
+  "autor": "Claude",
+  "fecha": "2026-11-29T22:00:38-04:00",
+  "msg": "Versiona los scripts de datos para evitar mezclas de caché entre versiones",
+  "cuerpo": ""
+ },
+ {
+  "sha": "ba9ff69fd2b193adff8c0cf1879ae69c9436cc01",
+  "autor": "Claude",
+  "fecha": "2026-11-29T21:58:39-04:00",
+  "msg": "Actualiza instantánea del historial",
+  "cuerpo": ""
+ },
+ {
   "sha": "d711d27e6d5ef73575a3e5977d7358ca8ee1e788",
   "autor": "Claude",
   "fecha": "2026-11-29T21:58:39-04:00",
