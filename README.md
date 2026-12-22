@@ -1,5 +1,7 @@
 # DP-600 · App de estudio
 
+> **Nuevo:** sección **DP-700 · Fabric Data Engineer Associate** en [`dp700/`](dp700/) (botón *DP-700 →* en la cabecera). Roadmap, las 5 rutas oficiales del curso DP-700T00-A (21 módulos, 162 unidades con enlace a Learn), las 54 habilidades de la guía (19/10/2026) con su equivalente en el curso y su documentación oficial, 9 complementos para lo que el curso no cubre, recursos oficiales y progreso propio (`dp700.estudio.v1`). Árbol completo en [`docs/ARBOL_DP-700.md`](docs/ARBOL_DP-700.md).
+
 App web estática para preparar el examen **DP-600: Implementing Analytics Solutions Using Microsoft Fabric** (Microsoft Certified: Fabric Analytics Engineer Associate).
 
 El temario sigue la [guía de estudio oficial de Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600), en su versión **Skills measured as of October 19, 2026** (página revisada el 29/11/2026): **3 dominios, 7 secciones y 41 habilidades**.

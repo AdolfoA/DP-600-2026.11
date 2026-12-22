@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DP-700 · Estudio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1318'/%3E%3Cpath d='M14 46l12-14 9 8 15-20' stroke='%2338bdf8' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0e1318;--panel:#151c23;--panel2:#1b242d;--line:#283540;--txt:#e5edf3;--mut:#90a2b0;--acc:#38bdf8;--acc2:#0ea5e9;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc)}
+header{padding:18px 20px 0;max-width:1040px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+h1{margin:0;font-size:22px}h1 small{color:var(--mut);font-weight:400;font-size:13px;margin-left:8px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mut);text-decoration:none;white-space:nowrap}
+.pill b{color:var(--acc)} a.pill:hover{border-color:var(--acc);color:var(--txt)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;color:var(--mut);padding:10px 14px;font:inherit;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--acc);border-color:var(--acc)}
+main{max-width:1040px;margin:0 auto;padding:18px 20px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2,.card h3{margin:0 0 8px}h2{font-size:18px}h3{font-size:16px}
+.mut{color:var(--mut)}.small{font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{flex:1}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.bar.ok>i{background:linear-gradient(90deg,#22c55e,var(--ok))}
+button.b,a.b{background:var(--acc2);color:#03121c;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+button.b:hover,a.b:hover{background:var(--acc)}
+button.g,a.g{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.g:hover,a.g:hover{border-color:var(--acc)}
+button.g.on{border-color:var(--acc);color:var(--acc)}
+/* roadmap */
+.road{position:relative;display:flex;justify-content:space-between;gap:6px;padding:6px 4px 0;overflow-x:auto}
+.road:before{content:"";position:absolute;left:34px;right:34px;top:34px;height:4px;background:var(--line);border-radius:4px}
+.road .fill{position:absolute;left:34px;top:34px;height:4px;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:4px}
+.node{position:relative;z-index:1;flex:1 0 84px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:0}
+.ring{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--panel2) 0);transition:transform .15s}
+.node:hover .ring{transform:scale(1.07)}
+.ring span{width:48px;height:48px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:700;font-size:13px}
+.node.done .ring{background:conic-gradient(var(--ok) 100%,var(--ok) 0)}
+.node.done .ring span{color:var(--ok)}
+.node.cur .ring{box-shadow:0 0 0 3px #38bdf855,0 0 18px #38bdf866}
+.node b{display:block;margin-top:8px;font-size:13px}
+.node small{color:var(--mut);font-size:11px;line-height:1.3;display:block;max-width:110px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi .n{font-size:26px;font-weight:700}.kpi .n small{font-size:13px;color:var(--mut);font-weight:400}
+.next{border-left:3px solid var(--acc)}
+/* ruta */
+.path{margin:6px 0 14px}
+.path>summary,.mod>summary,.sec>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center}
+.path>summary::-webkit-details-marker,.mod>summary::-webkit-details-marker,.sec>summary::-webkit-details-marker{display:none}
+.path>summary::before,.mod>summary::before,.sec>summary::before{content:"▸";color:var(--acc);width:12px}
+.path[open]>summary::before,.mod[open]>summary::before,.sec[open]>summary::before{content:"▾"}
+.path>summary{font-weight:700;font-size:16px}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--mut);white-space:nowrap}
+.tag.code{color:var(--acc);border-color:#1e4b63;font-weight:700}
+.tag.x{color:#a78bfa;border-color:#4c3d7a}.tag.q{color:var(--warn);border-color:#6b5517}
+.tag.c2{color:var(--ok);border-color:#1f5134}.tag.c1{color:var(--warn);border-color:#6b5517}.tag.c0{color:var(--bad);border-color:#6b2a2a}
+.mod{border-top:1px dashed var(--line);padding:10px 0}
+.mod>summary .n{flex:1}.mod>summary .n small{display:block;color:var(--mut);font-weight:400}
+.mod>summary .bar{width:110px;flex:none}
+.units{margin:8px 0 2px 22px}
+.unit{display:flex;gap:10px;align-items:center;padding:5px 0}
+.unit input{width:17px;height:17px;accent-color:var(--acc2);flex:none;cursor:pointer}
+.unit a{color:var(--txt);text-decoration:none}.unit a:hover{color:var(--acc);text-decoration:underline}
+.unit.done a{color:var(--mut);text-decoration:line-through}
+.rep{font-size:12px;color:var(--mut)}
+/* temario */
+.dom-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.peso{color:var(--warn);font-size:13px;font-weight:600}
+.sec{border-top:1px solid var(--line);padding:10px 0}
+.sec>summary{font-weight:600}
+.skill{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.st{flex:none;width:104px;text-align:center;border-radius:8px;padding:5px 0;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--mut)}
+.st.s1{color:var(--warn);border-color:#6b5517}.st.s2{color:#03121c;background:var(--ok);border-color:var(--ok)}
+.skill .t{flex:1;min-width:0}
+.lbl{font-size:12px;color:var(--mut);margin:7px 0 3px;text-transform:uppercase;letter-spacing:.04em}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:2px 4px 2px 0;font-size:12px;color:var(--mut);text-decoration:none}
+.chip:hover{border-color:var(--acc);color:var(--acc)}.chip.done{border-color:#1f5134;color:var(--ok)}
+ul.docs{margin:2px 0;padding-left:0;list-style:none;font-size:13px}
+ul.docs li{display:flex;gap:8px;align-items:baseline;padding:2px 0}
+ul.docs input{accent-color:var(--acc2);cursor:pointer}
+ul.docs a{color:var(--acc);text-decoration:none}ul.docs a:hover{text-decoration:underline}
+ul.docs a.es{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+ul.docs li.done a:not(.es){color:var(--mut)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.guide li{margin:6px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:8px 0;border-top:1px dashed var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--acc);font-weight:700}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-size:12px}
+@media (max-width:640px){.mod>summary .bar{width:60px}.st{width:88px}.node{flex-basis:72px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>DP-700 · Estudio <small>Fabric Data Engineer Associate</small></h1>
+    <div class="row"><span class="pill">Avance total: <b id="topP">0%</b></span><span class="pill">Examen: <b>100 min</b></span><a class="pill" href="../">← DP-600</a></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<footer>Contenido 100% DP-700. Rutas, módulos, unidades y habilidades copiados de Microsoft Learn (guía de estudio "Skills measured as of October 19, 2026" y curso DP-700T00-A), revisados el 22/12/2026. Las guías de los complementos son resúmenes propios. Tu progreso se guarda solo en este navegador (usa Exportar en Progreso para moverlo).</footer>
+
+<script src="data.js?v=20261222a"></script>
+<script>
+(function(){
+const D = window.DP700, M = D.M, KEY = "dp700.estudio.v1";
+let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+S.u = S.u || {}; S.sk = S.sk || {}; S.d = S.d || {}; S.p = S.p || {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
+const esUrl = u => u.replace("/en-us/", "/es-es/");
+
+// ---- índices ----
+const MODS = Object.keys(M);
+const allUnits = []; MODS.forEach(k => M[k].u.forEach((u, i) => allUnits.push(k + ":" + (i + 1))));
+const SKILLS = []; D.TEMARIO.forEach(dm => dm.sec.forEach(sc => sc.sk.forEach(sk => SKILLS.push(Object.assign({ dom: dm.id, sec: sc.id }, sk)))));
+const allDocs = []; const seenDoc = {}; SKILLS.forEach(s => s.d.forEach(([, u]) => { if (!seenDoc[u]) { seenDoc[u] = 1; allDocs.push(u); } }));
+const unitInfo = ref => { const [k, n] = ref.split(":"); return { m: M[k], k, u: M[k].u[n - 1], n: +n }; };
+const modDone = k => M[k].u.filter((u, i) => S.u[k + ":" + (i + 1)]).length;
+const pathUnits = p => { const set = new Set(); p.m.forEach(k => M[k].u.forEach((u, i) => set.add(k + ":" + (i + 1)))); return [...set]; };
+const where = {}; D.RUTAS.forEach(p => p.m.forEach(k => (where[k] = where[k] || []).push(p.id)));
+
+// ---- métricas ----
+function stats(){
+  const u = allUnits.filter(r => S.u[r]).length;
+  const dom = SKILLS.filter(s => S.sk[s.id] === 2).length;
+  const est = SKILLS.filter(s => S.sk[s.id] === 1).length;
+  const dd = allDocs.filter(x => S.d[x]).length;
+  const cxSk = SKILLS.filter(s => s.cx);
+  const cxDocs = [...new Set(cxSk.flatMap(s => s.d.map(x => x[1])))];
+  const prac = ["pa", "sb", "sim"].filter(x => S.p[x]).length;
+  const total = Math.round(0.45 * pct(u, allUnits.length) + 0.35 * pct(dom, SKILLS.length) + 0.20 * pct(dd, allDocs.length));
+  return { u, dom, est, dd, cxDocs, cxDone: cxDocs.filter(x => S.d[x]).length, prac, total };
+}
+function stages(){
+  const st = stats();
+  const arr = D.RUTAS.map((p, i) => { const us = pathUnits(p); const done = us.filter(r => S.u[r]).length;
+    return { id: p.id, lbl: "Ruta " + (i + 1), sub: p.es, p: pct(done, us.length), go: () => go("ruta", p.id), info: done + "/" + us.length + " unidades" }; });
+  arr.push({ id: "CX", lbl: "Complementos", sub: "Lo que el curso no cubre", p: pct(st.cxDone, st.cxDocs.length), go: () => go("cx"), info: st.cxDone + "/" + st.cxDocs.length + " lecturas" });
+  arr.push({ id: "TM", lbl: "Habilidades", sub: "54 del temario", p: pct(st.dom, SKILLS.length), go: () => go("temario"), info: st.dom + "/54 dominadas" });
+  arr.push({ id: "PR", lbl: "Práctica", sub: "Evaluación oficial y sandbox", p: pct(st.prac, 3), go: () => go("recursos"), info: st.prac + "/3 pasos" });
+  arr.push({ id: "EX", lbl: "Examen", sub: "100 minutos", p: S.p.ex ? 100 : 0, go: () => go("recursos"), info: S.p.ex ? "Agendado" : "Sin agendar" });
+  return arr;
+}
+
+// ---- navegación ----
+const TABS = [["inicio", "Roadmap"], ["ruta", "Ruta oficial"], ["temario", "Temario (54)"], ["cx", "Complementos"], ["recursos", "Recursos oficiales"], ["progreso", "Progreso"]];
+let tab = (location.hash.slice(1).split("/")[0]) || "inicio", focus = location.hash.split("/")[1] || null;
+if (!TABS.some(t => t[0] === tab)) tab = "inicio";
+function go(t, f){ tab = t; focus = f || null; history.replaceState(null, "", "#" + t + (f ? "/" + f : "")); render(); window.scrollTo(0, 0);
+  if (f) setTimeout(() => { const el = document.getElementById(f); if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); } }, 30); }
+function nav(){ $("#nav").innerHTML = TABS.map(([k, n]) => `<button class="${k === tab ? "on" : ""}" data-t="${k}">${n}</button>`).join("");
+  $("#nav").querySelectorAll("button").forEach(b => b.onclick = () => go(b.dataset.t)); }
+
+// ---- vistas ----
+function vInicio(){
+  const st = stats(), sg = stages(); const cur = sg.findIndex(s => s.p < 100);
+  const fillTo = cur < 0 ? 100 : (cur / (sg.length - 1)) * 100;
+  // siguiente unidad en el orden oficial
+  let next = null; for (const p of D.RUTAS) { for (const k of p.m) { const i = M[k].u.findIndex((u, j) => !S.u[k + ":" + (j + 1)]); if (i >= 0) { next = { p, k, i }; break; } } if (next) break; }
+  const pend = SKILLS.filter(s => S.sk[s.id] !== 2);
+  return `
+  <div class="card"><div class="row"><h2>Tu roadmap al DP-700</h2><span class="sp"></span><span class="mut small">Pulsa una etapa para ir a ella</span></div>
+    <div class="road"><div class="fill" style="width:calc((100% - 68px) * ${fillTo / 100})"></div>
+    ${sg.map((s, i) => `<button class="node ${s.p >= 100 ? "done" : ""} ${i === cur ? "cur" : ""}" data-i="${i}" title="${esc(s.info)}"><div class="ring" style="--p:${s.p}"><span>${s.p >= 100 ? "✓" : s.p + "%"}</span></div><b>${s.lbl}</b><small>${esc(s.sub)}</small></button>`).join("")}
+    </div></div>
+  <div class="kpis">
+    <div class="kpi"><div class="mut small">Avance total</div><div class="n">${st.total}%</div><div class="bar"><i style="width:${st.total}%"></i></div></div>
+    <div class="kpi"><div class="mut small">Unidades del curso</div><div class="n">${st.u} <small>/ ${allUnits.length}</small></div><div class="bar"><i style="width:${pct(st.u, allUnits.length)}%"></i></div><div class="mut small" style="margin-top:6px">Te faltan ${allUnits.length - st.u}</div></div>
+    <div class="kpi"><div class="mut small">Habilidades dominadas</div><div class="n">${st.dom} <small>/ 54</small></div><div class="bar ok"><i style="width:${pct(st.dom, 54)}%"></i></div><div class="mut small" style="margin-top:6px">${st.est} en estudio · ${54 - st.dom - st.est} pendientes</div></div>
+    <div class="kpi"><div class="mut small">Documentación oficial leída</div><div class="n">${st.dd} <small>/ ${allDocs.length}</small></div><div class="bar"><i style="width:${pct(st.dd, allDocs.length)}%"></i></div></div>
+  </div>
+  <div class="card next" style="margin-top:14px"><h3>Siguiente paso</h3>
+    ${next ? `<div class="mut small">${esc(next.p.t)} › ${esc(M[next.k].t)}</div>
+      <div class="row" style="margin-top:6px"><b>${esc(M[next.k].u[next.i].n)}</b><span class="sp"></span>
+      <a class="b" target="_blank" rel="noopener" href="${M[next.k].u[next.i].url}">Abrir en Learn ↗</a><button class="g" id="markNext">Marcar como hecha</button></div>`
+      : `<p>Terminaste las 162 unidades del curso. Sigue con los <a href="#cx" data-go="cx">complementos</a> y la <a href="#recursos" data-go="recursos">práctica oficial</a>.</p>`}
+  </div>
+  <div class="card"><h3>Cómo usar esta guía</h3>
+    <ol class="steps">
+      <li><div><b>Recorre las 5 rutas oficiales</b> del curso DP-700T00-A en la pestaña <a href="#ruta" data-go="ruta">Ruta oficial</a>. Cada unidad abre su página en Microsoft Learn; márcala al terminarla. Si un módulo aparece en dos rutas, cuenta una sola vez.</div></li>
+      <li><div><b>Cierra los huecos con los complementos.</b> El curso deja 38 de las 54 habilidades sin cubrir o cubiertas a medias. En <a href="#cx" data-go="cx">Complementos</a> tienes qué dominar y la documentación oficial de cada una.</div></li>
+      <li><div><b>Marca cada habilidad</b> en <a href="#temario" data-go="temario">Temario</a> como Estudiando o Dominado. Ahí ves su equivalente en el curso (unidades exactas) y sus enlaces oficiales.</div></li>
+      <li><div><b>Practica con lo oficial:</b> la evaluación de práctica nueva y el sandbox del examen, en <a href="#recursos" data-go="recursos">Recursos oficiales</a>. Después, agenda el examen (100 minutos).</div></li>
+    </ol></div>
+  <div class="card"><div class="row"><h3>Habilidades que te faltan por dominar</h3><span class="sp"></span><a class="g" href="#temario" data-go="temario">Ver temario</a></div>
+    ${D.TEMARIO.map(dm => { const sk = SKILLS.filter(s => s.dom === dm.id), dn = sk.filter(s => S.sk[s.id] === 2).length;
+      return `<div style="margin:10px 0"><div class="row small"><b>${esc(dm.es)}</b><span class="peso">${dm.peso}</span><span class="sp"></span><span class="mut">${dn}/${sk.length}</span></div><div class="bar ok"><i style="width:${pct(dn, sk.length)}%"></i></div></div>`; }).join("")}
+    <div class="mut small">${pend.length ? pend.length + " habilidades pendientes." : "¡Todas dominadas!"}</div></div>`;
+}
+function unitRow(k, i){ const u = M[k].u[i], r = k + ":" + (i + 1), on = !!S.u[r];
+  return `<div class="unit ${on ? "done" : ""}"><input type="checkbox" data-u="${r}" ${on ? "checked" : ""}><a target="_blank" rel="noopener" href="${u.url}">${i + 1}. ${esc(u.n)}</a>${u.k === "x" ? '<span class="tag x">Ejercicio</span>' : u.k === "q" ? '<span class="tag q">Evaluación</span>' : ""}</div>`; }
+function vRuta(){
+  const shown = {};
+  return `<div class="card"><h2>Curso oficial DP-700T00-A · 5 rutas</h2>
+    <p class="mut small">Orden y títulos exactos de Microsoft Learn: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/training/courses/dp-700t00">curso DP-700T00-A</a>. 26 entradas de módulo, que son 21 módulos distintos y 162 unidades. Las unidades marcadas cuentan en todas las rutas donde aparece el módulo.</p>
+    <div class="row"><button class="g" id="openAll">Expandir todo</button><button class="g" id="closeAll">Contraer todo</button></div></div>
+  ${D.RUTAS.map((p, pi) => { const us = pathUnits(p), dn = us.filter(r => S.u[r]).length;
+    return `<details class="card path" id="${p.id}" ${focus === p.id ? "open" : ""}><summary><span>Ruta ${pi + 1} · ${esc(p.t)}</span><span class="sp"></span><span class="mut small">${dn}/${us.length}</span><span class="bar" style="width:110px"><i style="width:${pct(dn, us.length)}%"></i></span></summary>
+      <div class="row small" style="margin:6px 0 4px 22px"><span class="mut">${esc(p.es)} · ${p.m.length} módulos</span><a target="_blank" rel="noopener" href="${p.url}">Ver la ruta en Learn ↗</a></div>
+      ${p.m.map(k => { const m = M[k], dn2 = modDone(k), rep = shown[k]; shown[k] = 1; const other = where[k].filter(x => x !== p.id);
+        return `<details class="mod" id="m-${p.id}-${k}"><summary><span class="tag code">${k}</span><span class="n"><b>${esc(m.t)}</b><small>${esc(m.es)}${other.length ? " · también en " + other.map(x => "Ruta " + x.slice(1)).join(", ") : ""}</small></span><span class="mut small">${dn2}/${m.u.length}</span><span class="bar"><i style="width:${pct(dn2, m.u.length)}%"></i></span></summary>
+          <div class="units">${rep ? '<div class="rep">Módulo repetido: su avance es el mismo que en la otra ruta.</div>' : ""}
+          ${m.u.map((u, i) => unitRow(k, i)).join("")}
+          <div class="row small" style="margin-top:6px"><a target="_blank" rel="noopener" href="${m.url}">Abrir el módulo en Learn ↗</a><button class="g" data-all="${k}">${dn2 === m.u.length ? "Desmarcar todo" : "Marcar todo"}</button></div></div></details>`; }).join("")}
+    </details>`; }).join("")}`;
+}
+let filt = "all";
+const COV = ["El curso no la cubre", "El curso la cubre a medias", "El curso la cubre"], STN = ["Pendiente", "Estudiando", "Dominado"];
+function docsList(arr){ return `<ul class="docs">${arr.map(([t, u]) => `<li class="${S.d[u] ? "done" : ""}"><input type="checkbox" data-d="${esc(u)}" ${S.d[u] ? "checked" : ""} title="Marcar como leído"><a target="_blank" rel="noopener" href="${u}">${esc(t)}</a><a class="es" target="_blank" rel="noopener" href="${esUrl(u)}">ES</a></li>`).join("")}</ul>`; }
+function skillCard(s){ const v = S.sk[s.id] || 0;
+  return `<div class="skill" id="${s.id}"><button class="st s${v}" data-sk="${s.id}">${STN[v]}</button><div class="t">
+    <div><b>${s.id}</b> ${esc(s.t)}</div>
+    <div class="row" style="margin-top:4px"><span class="tag c${s.c}">${COV[s.c]}</span>${s.cx ? `<a class="tag" href="#cx/${s.cx}" data-go="cx" data-f="${s.cx}">Complemento ${s.cx}</a>` : ""}</div>
+    <div class="lbl">Equivalente en el curso oficial</div>
+    <div>${s.eq.length ? s.eq.map(r => { const x = unitInfo(r); return `<a class="chip ${S.u[r] ? "done" : ""}" target="_blank" rel="noopener" href="${x.u.url}" title="${esc(x.m.t)} › ${esc(x.u.n)}">${x.k} · u${x.n} ${esc(x.u.n)}</a>`; }).join("") : '<span class="mut small">Ninguna unidad del curso: estúdiala con la documentación y su complemento.</span>'}</div>
+    <div class="lbl">Documentación oficial</div>${docsList(s.d)}</div></div>`; }
+function vTemario(){
+  const ok = s => filt === "all" || (filt === "pend" && S.sk[s.id] !== 2) || (filt === "gap" && s.c < 2) || (filt === "c0" && s.c === 0);
+  return `<div class="card"><h2>Temario oficial · 3 dominios, 10 secciones, 54 habilidades</h2>
+    <p class="mut small">Guía de estudio "Skills measured as of October 19, 2026" (<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700">ver en Learn</a>). Pulsa el botón de estado de cada habilidad para cambiarlo: Pendiente → Estudiando → Dominado.</p>
+    <div class="legend"><span><span class="tag c2">verde</span> el curso la cubre (16)</span><span><span class="tag c1">ámbar</span> a medias (21)</span><span><span class="tag c0">rojo</span> no la cubre (17)</span></div></div>
+  <div class="filters">${[["all", "Todas"], ["pend", "No dominadas"], ["gap", "Con hueco en el curso"], ["c0", "Sin cobertura"]].map(([k, n]) => `<button class="g ${filt === k ? "on" : ""}" data-filt="${k}">${n}</button>`).join("")}</div>
+  ${D.TEMARIO.map(dm => { const sk = SKILLS.filter(s => s.dom === dm.id), dn = sk.filter(s => S.sk[s.id] === 2).length;
+    return `<div class="card"><div class="dom-h"><h2>${esc(dm.t)}</h2><span class="peso">${dm.peso}</span></div><div class="mut small">${esc(dm.es)} · ${dn}/${sk.length} dominadas</div><div class="bar ok" style="margin:8px 0"><i style="width:${pct(dn, sk.length)}%"></i></div>
+    ${dm.sec.map(sc => { const list = sc.sk.map(x => SKILLS.find(s => s.id === x.id)).filter(ok); if (!list.length) return "";
+      const d2 = sc.sk.filter(x => S.sk[x.id] === 2).length;
+      return `<details class="sec" id="${sc.id}" open><summary><span>${esc(sc.t)}</span><span class="mut small" style="font-weight:400">· ${esc(sc.es)}</span><span class="sp"></span><span class="mut small">${d2}/${sc.sk.length}</span></summary>${list.map(skillCard).join("")}</details>`; }).join("")}</div>`; }).join("")}`;
+}
+function vCx(){
+  return `<div class="card"><h2>Complementos · lo que el curso no cubre</h2>
+    <p class="mut small">El curso oficial deja 17 habilidades sin cubrir y 21 a medias. Cada complemento resume qué tienes que dominar (resumen propio) y reúne la documentación oficial de Microsoft Learn que lo respalda. Marca cada lectura al terminarla.</p></div>
+  ${D.CX.map(c => { const sk = c.sk.map(id => SKILLS.find(s => s.id === id)); const docs = []; const seen = {}; sk.forEach(s => s.d.forEach(x => { if (!seen[x[1]]) { seen[x[1]] = 1; docs.push(x); } }));
+    const dn = docs.filter(x => S.d[x[1]]).length;
+    return `<details class="card path" id="${c.id}" ${focus === c.id ? "open" : ""}><summary><span class="tag code">${c.id}</span><span>${esc(c.t)}</span><span class="sp"></span><span class="mut small">${dn}/${docs.length}</span><span class="bar" style="width:110px"><i style="width:${pct(dn, docs.length)}%"></i></span></summary>
+      <div style="margin-left:22px"><div class="lbl">Habilidades</div><div>${sk.map(s => `<a class="chip ${S.sk[s.id] === 2 ? "done" : ""}" href="#temario/${s.id}" data-go="temario" data-f="${s.id}">${s.id} ${esc(s.t)}</a>`).join("")}</div>
+      <div class="lbl">Qué dominar</div><ul class="guide">${c.g.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="lbl">Documentación oficial</div>${docsList(docs)}</div></details>`; }).join("")}`;
+}
+function vRecursos(){
+  const P = [["pa", "Hacer la evaluación de práctica oficial (nueva)", "http://aka.ms/DP700-PA"], ["sb", "Probar el sandbox del examen", "https://go.microsoft.com/fwlink/?linkid=2226877"], ["sim", "Simulacro de 50 preguntas en 100 minutos (lo añadimos en la siguiente etapa)", ""]];
+  return `<div class="card"><h2>El examen</h2><table>
+    <tr><th>Examen</th><td>DP-700: Implementing Data Engineering Solutions Using Microsoft Fabric</td></tr>
+    <tr><th>Certificación</th><td>Microsoft Certified: Fabric Data Engineer Associate</td></tr>
+    <tr><th>Duración</th><td>100 minutos</td></tr>
+    <tr><th>Temario</th><td>Skills measured as of October 19, 2026 · 3 dominios de 30–35% cada uno</td></tr>
+    <tr><th>Idiomas</th><td>${esc(D.examen.idiomas)}</td></tr>
+    <tr><th>Precio</th><td>Depende del país; se ve al agendar</td></tr></table></div>
+  <div class="card"><h2>Práctica y examen</h2>
+    ${P.map(([k, t, u]) => `<div class="unit ${S.p[k] ? "done" : ""}"><input type="checkbox" data-p="${k}" ${S.p[k] ? "checked" : ""}>${u ? `<a target="_blank" rel="noopener" href="${u}">${esc(t)} ↗</a>` : `<span>${esc(t)}</span>`}</div>`).join("")}
+    <div class="unit ${S.p.ex ? "done" : ""}"><input type="checkbox" data-p="ex" ${S.p.ex ? "checked" : ""}><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/credentials/certifications/exams/dp-700">Agendar el examen ↗</a></div></div>
+  <div class="card"><h2>Enlaces oficiales</h2><ul class="docs">${D.RECURSOS.map(([t, u]) => `<li><a target="_blank" rel="noopener" href="${u}">${esc(t)} ↗</a></li>`).join("")}</ul>
+    <div class="lbl">Rutas de aprendizaje</div><ul class="docs">${D.RUTAS.map((p, i) => `<li><a target="_blank" rel="noopener" href="${p.url}">Ruta ${i + 1} · ${esc(p.t)} ↗</a></li>`).join("")}</ul></div>`;
+}
+function vProgreso(){
+  const st = stats();
+  return `<div class="card"><h2>Progreso</h2><table>
+    <tr><th>Avance total (45% unidades, 35% habilidades, 20% lecturas)</th><td>${st.total}%</td></tr>
+    <tr><th>Unidades del curso</th><td>${st.u} / ${allUnits.length}</td></tr>
+    <tr><th>Habilidades dominadas · en estudio</th><td>${st.dom} · ${st.est} / 54</td></tr>
+    <tr><th>Documentación oficial leída</th><td>${st.dd} / ${allDocs.length}</td></tr></table></div>
+  <div class="card"><h3>Por ruta</h3>${D.RUTAS.map((p, i) => { const us = pathUnits(p), dn = us.filter(r => S.u[r]).length;
+    return `<div style="margin:8px 0"><div class="row small"><b>Ruta ${i + 1} · ${esc(p.es)}</b><span class="sp"></span><span class="mut">${dn}/${us.length}</span></div><div class="bar"><i style="width:${pct(dn, us.length)}%"></i></div></div>`; }).join("")}</div>
+  <div class="card"><h3>Por sección del temario</h3><table>${D.TEMARIO.flatMap(dm => dm.sec.map(sc => { const dn = sc.sk.filter(x => S.sk[x.id] === 2).length;
+    return `<tr><td>${esc(sc.t)}</td><td class="mut">${dm.peso}</td><td style="width:140px"><div class="bar ok"><i style="width:${pct(dn, sc.sk.length)}%"></i></div></td><td>${dn}/${sc.sk.length}</td></tr>`; })).join("")}</table></div>
+  <div class="card"><h3>Guardar o mover tu progreso</h3><div class="row"><button class="b" id="exp">Exportar</button><label class="g" style="cursor:pointer">Importar<input type="file" id="imp" accept=".json" hidden></label><span class="sp"></span><button class="g" id="rst">Borrar progreso</button></div></div>`;
+}
+
+// ---- render ----
+function render(){
+  nav(); const st = stats(); $("#topP").textContent = st.total + "%";
+  $("#main").innerHTML = { inicio: vInicio, ruta: vRuta, temario: vTemario, cx: vCx, recursos: vRecursos, progreso: vProgreso }[tab]();
+  bind();
+}
+function keepOpen(fn){ const open = [...document.querySelectorAll("details[open]")].map(e => e.id).filter(Boolean); const y = window.scrollY; fn(); render();
+  open.forEach(id => { const e = document.getElementById(id); if (e) e.open = true; }); window.scrollTo(0, y); }
+function bind(){
+  const m = $("#main");
+  m.querySelectorAll("[data-go]").forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.go, a.dataset.f); });
+  m.querySelectorAll(".node").forEach(n => n.onclick = () => stages()[+n.dataset.i].go());
+  m.querySelectorAll("[data-u]").forEach(c => c.onchange = () => keepOpen(() => { c.checked ? S.u[c.dataset.u] = 1 : delete S.u[c.dataset.u]; save(); }));
+  m.querySelectorAll("[data-all]").forEach(b => b.onclick = () => keepOpen(() => { const k = b.dataset.all, all = modDone(k) === M[k].u.length;
+    M[k].u.forEach((u, i) => all ? delete S.u[k + ":" + (i + 1)] : S.u[k + ":" + (i + 1)] = 1); save(); }));
+  m.querySelectorAll("[data-d]").forEach(c => c.onchange = () => keepOpen(() => { c.checked ? S.d[c.dataset.d] = 1 : delete S.d[c.dataset.d]; save(); }));
+  m.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => keepOpen(() => { const id = b.dataset.sk; S.sk[id] = ((S.sk[id] || 0) + 1) % 3; if (!S.sk[id]) delete S.sk[id]; save(); }));
+  m.querySelectorAll("[data-p]").forEach(c => c.onchange = () => keepOpen(() => { c.checked ? S.p[c.dataset.p] = 1 : delete S.p[c.dataset.p]; save(); }));
+  m.querySelectorAll("[data-filt]").forEach(b => b.onclick = () => { filt = b.dataset.filt; render(); });
+  const mn = $("#markNext"); if (mn) mn.onclick = () => { for (const p of D.RUTAS) for (const k of p.m) { const i = M[k].u.findIndex((u, j) => !S.u[k + ":" + (j + 1)]); if (i >= 0) { S.u[k + ":" + (i + 1)] = 1; save(); render(); return; } } };
+  const oa = $("#openAll"), ca = $("#closeAll"); if (oa) { oa.onclick = () => m.querySelectorAll("details").forEach(d => d.open = true); ca.onclick = () => m.querySelectorAll("details").forEach(d => d.open = false); }
+  const ex = $("#exp"); if (ex) ex.onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" })); a.download = "dp700-progreso.json"; a.click(); };
+  const im = $("#imp"); if (im) im.onchange = () => { const f = im.files[0]; if (!f) return; f.text().then(t => { try { const o = JSON.parse(t); S = { u: o.u || {}, sk: o.sk || {}, d: o.d || {}, p: o.p || {} }; save(); render(); } catch (e) { alert("Archivo no válido"); } }); };
+  const rs = $("#rst"); if (rs) rs.onclick = () => { if (confirm("¿Borrar todo tu progreso del DP-700 en este navegador?")) { S = { u: {}, sk: {}, d: {}, p: {} }; save(); render(); } };
+}
+render();
+if (focus) go(tab, focus);
+})();
+</script>
+</body>
+</html>
